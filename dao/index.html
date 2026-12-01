@@ -191,6 +191,16 @@
   .d-info .pick { margin: 1rem 0 .5rem; }
   .d-desc { margin-top: 1.2rem; }
   .d-desc p { margin: 0 0 .7rem; }
+  /* size guide table, written into the product description in Shopify */
+  .size-guide { margin-top: 1.4rem; padding: 1rem 1rem .6rem; background: var(--paper); border: 2px solid var(--ink); border-radius: 14px; }
+  .size-guide h3 { margin: 0 0 .2rem; font: 900 1.35rem/1 var(--f-display); font-stretch: 78%; text-transform: uppercase; }
+  .size-guide .size-note { margin: .4rem 0 .6rem; font-size: .8rem; color: var(--ink-soft); }
+  .size-guide table { width: 100%; border-collapse: collapse; font: 500 .82rem/1.2 var(--f-mono); font-variant-numeric: tabular-nums; }
+  .size-guide th, .size-guide td { padding: .5rem .3rem; text-align: center; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .size-guide thead th { font: 800 .7rem/1 var(--f-display); text-transform: uppercase; letter-spacing: .04em; color: var(--ink-soft); border-bottom: 2px solid var(--ink); }
+  .size-guide tbody th { font: 900 .95rem var(--f-display); text-align: left; }
+  .size-guide tbody tr:last-child th, .size-guide tbody tr:last-child td { border-bottom: 0; }
+  @media (max-width: 420px) { .size-guide { padding: .8rem .6rem .4rem; } .size-guide th, .size-guide td { padding: .45rem .15rem; font-size: .72rem; } .size-guide thead th { font-size: .6rem; } }
 
   /* ---------- cart drawer ---------- */
   dialog.cart { width: min(440px, 100vw); max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0 0 0 auto; padding: 0; border: 0; border-left: 3px solid var(--ink); background: var(--cream); color: var(--ink); }
