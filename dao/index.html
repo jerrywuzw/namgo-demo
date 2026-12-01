@@ -136,6 +136,10 @@
   .pick { width: 100%; min-height: 44px; margin-top: .5rem; padding: 0 .6rem; color: var(--ink); background: var(--paper); border: 2px solid var(--ink); border-radius: 10px; }
   .padd { width: 100%; min-height: 46px; margin-top: .5rem; cursor: pointer; border: 2px solid var(--ink); border-radius: 999px; background: var(--ink); color: var(--mustard); font: 800 .95rem var(--f-display); text-transform: uppercase; }
   .padd:hover:not(:disabled) { background: var(--red); border-color: var(--red); color: var(--paper); }
+  /* keep size pickers and buttons level across cards, however long the name */
+  .pbody .pick { margin-top: auto; }
+  .pbody .padd:not(.pick + .padd) { margin-top: auto; }
+  .pbody .pdate:last-of-type { margin-bottom: .6rem; }
   .padd:disabled { opacity: .55; cursor: not-allowed; }
   .padd.added { background: var(--good); border-color: var(--good); color: #fff; opacity: 1; }
   .state { padding: 1rem 0 2rem; }
@@ -147,7 +151,8 @@
   .story .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 0; max-width: none; }
   .story-copy { padding: clamp(1.8rem, 4vw, 3.5rem) clamp(1rem, 4vw, 3.5rem); }
   .story-copy h2 { margin: 0 0 .8rem; font-size: clamp(2rem, 4.5vw, 3.4rem); font-stretch: 72%; color: var(--mustard); }
-  .story-copy p { margin: 0 0 .7rem; max-width: 44ch; font: 400 1.05rem/1.4 "Kalam", "Bradley Hand", cursive; }
+  .story-copy { text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  .story-copy p { margin: 0 auto .7rem; max-width: 44ch; font: 400 1.05rem/1.4 "Kalam", "Bradley Hand", cursive; }
   .story-media { position: relative; overflow: hidden; min-height: 420px; background: #e9e3d6; }
   .story-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   .story-motto { margin-top: 1rem !important; font: 700 clamp(1.3rem, 2.6vw, 1.8rem)/1.2 var(--f-body) !important; color: var(--mustard); letter-spacing: .08em; }
