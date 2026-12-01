@@ -100,7 +100,10 @@
   .btn.solid { background: var(--ink); border-color: var(--ink); color: var(--mustard); }
   .btn.solid:hover { background: #000; }
   .hero-media { position: relative; background: var(--indigo); overflow: hidden; }
-  .hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* two close-ups side by side, no carousel */
+  .hero-media { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: var(--ink); }
+  .hero-media img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 50% 50%; display: block; }
+  .hero-media img.pocket { object-position: 20% 55%; }
 
   /* placeholder boxes for photos we don't have yet (preview only) */
   .ph { display: grid; place-items: center; width: 100%; height: 100%; min-height: 260px; padding: 1.5rem; text-align: center; color: var(--cream); font: 500 .9rem/1.4 var(--f-mono); border: 2px dashed rgba(245, 238, 219, .55); }
@@ -133,8 +136,8 @@
   .pcard { display: flex; flex-direction: column; background: transparent; }
   .popen { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
   .pthumb { position: relative; aspect-ratio: 1; overflow: hidden; display: grid; place-items: center; background: var(--paper); border: 2px solid var(--ink); border-radius: 14px; color: var(--ink-soft); padding: 1rem; text-align: center; }
-  .pcard.has-img .pthumb { padding: 0; }
-  .pthumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+  .pcard.has-img .pthumb { padding: 0; background: #fff; }
+  .pthumb img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform .35s ease; }
   .popen:hover .pthumb img { transform: scale(1.04); }
   @media (prefers-reduced-motion: reduce) { .pthumb img { transition: none; } .popen:hover .pthumb img { transform: none; } }
   .pbody { display: flex; flex-direction: column; gap: .3rem; flex: 1; padding: .8rem .1rem 0; }
@@ -238,7 +241,6 @@
     .hero { min-height: 0; height: clamp(320px, 40vw, 460px); grid-template-columns: minmax(300px, 34%) 1fr; }
     .hero-copy { justify-content: center; gap: 1.6rem; padding: clamp(1.6rem, 3vw, 2.6rem); }
     .hero-copy h2 { font-size: clamp(2.2rem, 3.6vw, 3.4rem); }
-    .hero-media img { object-position: 60% 45%; }
     .statement { padding: clamp(2.5rem, 4.5vw, 4rem) 0; }
     .statement .wrap { display: flex; align-items: flex-end; justify-content: space-between; gap: 3rem; }
     .statement p { max-width: 30ch; font-size: clamp(1.9rem, 3.2vw, 2.9rem); }
@@ -287,6 +289,8 @@
     .pgrid { grid-template-columns: repeat(2, 1fr); }
     .hero { grid-template-columns: 1fr; min-height: 0; }
     .hero-media { aspect-ratio: 4 / 3; }
+    .hero-media img { object-position: 85% 50%; }
+    .hero-media img.pocket { object-position: 20% 55%; }
     .feature .wrap, .story .wrap, .visit .grid { grid-template-columns: 1fr; }
     .story-media { min-height: 0; aspect-ratio: 16 / 9; }
     .story-copy p { font-size: .98rem; }
@@ -343,6 +347,7 @@
     </div>
     <div class="hero-media">
       <img src="hero.jpg" width="2000" height="1333" alt="Close-up of the Dao quarter zip, with 麵道 and the noodle bowl mark embroidered on the chest">
+      <img class="pocket" src="pocket.jpg" width="2000" height="1333" alt="Close-up of the Noodle Master Shirt's chest pocket with the stitched DAO patch">
     </div>
   </section>
 
