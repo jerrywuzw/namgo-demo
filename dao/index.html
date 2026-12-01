@@ -211,7 +211,10 @@
 
   /* ---------- computer screens: tighter spacing, fewer empty areas ---------- */
   @media (min-width: 901px) {
-    .hero { min-height: min(64vh, 600px); }
+    .hero { min-height: 0; height: clamp(320px, 40vw, 460px); grid-template-columns: minmax(300px, 34%) 1fr; }
+    .hero-copy { justify-content: center; gap: 1.6rem; padding: clamp(1.6rem, 3vw, 2.6rem); }
+    .hero-copy h2 { font-size: clamp(2.2rem, 3.6vw, 3.4rem); }
+    .hero-media img { object-position: 60% 45%; }
     .statement { padding: clamp(2.5rem, 4.5vw, 4rem) 0; }
     .statement .wrap { display: flex; align-items: flex-end; justify-content: space-between; gap: 3rem; }
     .statement p { max-width: 30ch; font-size: clamp(1.9rem, 3.2vw, 2.9rem); }
