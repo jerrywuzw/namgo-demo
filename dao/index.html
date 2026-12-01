@@ -12,7 +12,7 @@
 <link rel="canonical" href="https://namgo.co/dao/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <style>
   /* Dao palette, taken from the shirt art: chili red, mustard, indigo, on cream. */
   :root {
@@ -145,13 +145,13 @@
   /* ---------- story + visit ---------- */
   .story { background: var(--indigo); color: var(--cream); }
   .story .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 0; max-width: none; }
-  .story-copy { padding: clamp(2.5rem, 6vw, 5rem) clamp(1rem, 4vw, 3.5rem); }
-  .story-copy h2 { margin: 0 0 1.2rem; font-size: clamp(2.4rem, 6vw, 4.6rem); font-stretch: 72%; color: var(--mustard); }
-  .story-copy p { margin: 0 0 1rem; max-width: 46ch; font-size: 1.05rem; }
-  .story-media { min-height: 420px; display: grid; background: #e9e3d6; }
-  .story-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .story-motto { margin-top: 1.6rem !important; font-size: clamp(1.6rem, 3.5vw, 2.4rem) !important; font-weight: 700; color: var(--mustard); letter-spacing: .08em; }
-  .story-gloss { font-size: .95rem !important; color: #c9cfe3; }
+  .story-copy { padding: clamp(1.8rem, 4vw, 3.5rem) clamp(1rem, 4vw, 3.5rem); }
+  .story-copy h2 { margin: 0 0 .8rem; font-size: clamp(2rem, 4.5vw, 3.4rem); font-stretch: 72%; color: var(--mustard); }
+  .story-copy p { margin: 0 0 .7rem; max-width: 44ch; font: 400 1.05rem/1.4 "Kalam", "Bradley Hand", cursive; }
+  .story-media { position: relative; overflow: hidden; min-height: 420px; background: #e9e3d6; }
+  .story-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .story-motto { margin-top: 1rem !important; font: 700 clamp(1.3rem, 2.6vw, 1.8rem)/1.2 var(--f-body) !important; color: var(--mustard); letter-spacing: .08em; }
+  .story-gloss { font-size: .92rem !important; color: #c9cfe3; }
   .visit { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
   .visit .grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
   .visit dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .5rem 1.2rem; font-size: 1.05rem; }
@@ -215,7 +215,8 @@
     .hero { grid-template-columns: 1fr; min-height: 0; }
     .hero-media { aspect-ratio: 4 / 3; }
     .feature .wrap, .story .wrap, .visit .grid { grid-template-columns: 1fr; }
-    .story-media { min-height: 300px; }
+    .story-media { min-height: 0; aspect-ratio: 16 / 9; }
+    .story-copy p { font-size: .98rem; }
   }
   @media (max-width: 720px) {
     .mast .wrap { grid-template-columns: 1fr; }
