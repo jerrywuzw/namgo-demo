@@ -148,7 +148,10 @@
   .story-copy { padding: clamp(2.5rem, 6vw, 5rem) clamp(1rem, 4vw, 3.5rem); }
   .story-copy h2 { margin: 0 0 1.2rem; font-size: clamp(2.4rem, 6vw, 4.6rem); font-stretch: 72%; color: var(--mustard); }
   .story-copy p { margin: 0 0 1rem; max-width: 46ch; font-size: 1.05rem; }
-  .story-media { min-height: 420px; display: grid; }
+  .story-media { min-height: 420px; display: grid; background: #e9e3d6; }
+  .story-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .story-motto { margin-top: 1.6rem !important; font-size: clamp(1.6rem, 3.5vw, 2.4rem) !important; font-weight: 700; color: var(--mustard); letter-spacing: .08em; }
+  .story-gloss { font-size: .95rem !important; color: #c9cfe3; }
   .visit { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
   .visit .grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
   .visit dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .5rem 1.2rem; font-size: 1.05rem; }
@@ -247,7 +250,7 @@
     <div class="wrap">
       <h1 class="wordmark"><span class="logo" role="img" aria-label="DAO"></span></h1>
       <div class="mast-side">
-        <p class="mast-tag">Artisan noodles from San Leandro, California.<br>Now on a shirt.</p>
+        <p class="mast-tag">Hand-pulled Lanzhou noodles from San Leandro, California.<br>Now something you can wear.</p>
         <p class="mast-cn" lang="zh-Hant">麵道</p>
         <div class="mast-links"><a href="#shop">Shop</a><a href="#story">Our story</a><a href="#visit">Visit</a></div>
       </div>
@@ -300,11 +303,12 @@
     <div class="wrap">
       <div class="story-copy">
         <h2 class="disp">Our story</h2>
-        <!-- TODO: replace with Jerry's 2–3 lines -->
-        <p><span class="todo">STORY NEEDED: when Dao opened, and what makes the noodles special.</span></p>
-        <p><span class="todo">A second line: who's behind the counter, or what regulars order.</span></p>
+        <p>Every bowl at Dao starts as dough. Behind the glass window of our kitchen on Farnsworth Street, our noodle makers stretch, twist and pull it by hand into Lanzhou-style noodles, from thin all the way to knife-cut, while the dumpling makers pleat xiao long bao beside them.</p>
+        <p>We stay open until midnight every night, because San Leandro deserves a late bite that isn't a drive-thru. Chinese food is more than orange chicken, and we have a lot more to show you.</p>
+        <p lang="zh-Hant" class="story-motto">麵本勁道，有顏有料。</p>
+        <p class="story-gloss">Noodles with real bite. Bowls with looks and substance.</p>
       </div>
-      <div class="story-media"><div class="ph">PHOTO NEEDED<br>The kitchen, the counter,<br>or the storefront</div></div>
+      <div class="story-media"><img src="https://cdn.shopify.com/s/files/1/0835/7809/3806/files/Image-1793805885414.png?v=1793805895&amp;width=1100" width="864" height="1152" loading="lazy" alt="The Dao Noodle Master Shirt hanging front and back, with the noodle master pulling noodles under 麵道 on the back"></div>
     </div>
   </section>
 
@@ -312,10 +316,10 @@
     <div class="wrap">
       <div class="sec-head"><h2 class="disp">Visit</h2><span>San Leandro, CA</span></div>
       <div class="grid">
-        <!-- TODO: replace with the real address and hours -->
         <dl>
-          <dt>Address</dt><dd><span class="todo">ADDRESS NEEDED</span></dd>
-          <dt>Hours</dt><dd><span class="todo">HOURS NEEDED</span></dd>
+          <dt>Address</dt><dd><a href="https://maps.google.com/?q=Dao+Artisan+Noodle,+15032+Farnsworth+St,+San+Leandro,+CA+94579" target="_blank" rel="noopener noreferrer">15032 Farnsworth St<br>San Leandro, CA 94579</a><br>In the 88 Manor Market plaza</dd>
+          <dt>Hours</dt><dd>Every day, 10:30 a.m. to midnight</dd>
+          <dt>Phone</dt><dd><a href="tel:+15104079019">(510) 407-9019</a></dd>
           <dt>Instagram</dt><dd><a href="https://www.instagram.com/daoartisannoodle/" target="_blank" rel="noopener noreferrer">@daoartisannoodle</a></dd>
         </dl>
         <div class="emblem" role="img" aria-label="Dao Artisan Noodle emblem: a bowl of noodles with chopsticks, with 道麵 below and the lines 麵本勁道 and 有顏有料 either side"></div>
