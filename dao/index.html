@@ -209,6 +209,30 @@
   .empty { padding: 2rem 0; }
   .err { color: #b3261e; font-size: .85rem; margin: 0 0 .6rem; }
 
+  /* ---------- computer screens: tighter spacing, fewer empty areas ---------- */
+  @media (min-width: 901px) {
+    .hero { min-height: min(64vh, 600px); }
+    .statement { padding: clamp(2.5rem, 4.5vw, 4rem) 0; }
+    .statement .wrap { display: flex; align-items: flex-end; justify-content: space-between; gap: 3rem; }
+    .statement p { max-width: 30ch; font-size: clamp(1.9rem, 3.2vw, 2.9rem); }
+    .statement .btn { margin-top: 0; flex: none; }
+    .feature { padding: clamp(2rem, 3.5vw, 3.2rem) 0; }
+    .feature .wrap { grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); }
+    .shop { padding: clamp(2rem, 4vw, 3.2rem) 0 clamp(2.5rem, 4.5vw, 3.5rem); }
+    .pgrid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); max-width: 1080px; }
+    .story-copy { padding: clamp(1.8rem, 3.5vw, 3rem) clamp(1.5rem, 4vw, 3.5rem); }
+    .story-media { min-height: 360px; }
+    .visit { padding: clamp(2rem, 4vw, 3.2rem) 0; }
+    .visit .grid { grid-template-columns: max-content max-content; justify-content: start; align-items: center; gap: clamp(2.5rem, 7vw, 6rem); }
+    .visit .emblem { width: 150px; margin: 0; }
+    footer { padding: clamp(1.8rem, 3vw, 2.6rem) 0 1.4rem; }
+    footer .wrap { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "mark cols" "note note"; align-items: end; column-gap: clamp(2rem, 6vw, 5rem); }
+    footer .cols { grid-area: cols; justify-self: end; gap: 0 clamp(2rem, 5vw, 4rem); }
+    .foot-mark { grid-area: mark; margin: 0; }
+    .foot-mark .logo { width: clamp(12rem, 24vw, 20rem); }
+    .foot-note { grid-area: note; }
+  }
+
   /* ---------- small screens ---------- */
   @media (max-width: 900px) {
     .pgrid { grid-template-columns: repeat(2, 1fr); }
