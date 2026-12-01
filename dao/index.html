@@ -37,11 +37,16 @@
   section[id] { scroll-margin-top: var(--bar-h); }
   .disp { font-family: var(--f-display); font-weight: 900; text-transform: uppercase; line-height: .9; }
 
+  /* The brush DAO is a transparent PNG used as a mask, so it can take any colour. */
+  .logo { display: block; aspect-ratio: 1115 / 401; background-color: currentColor;
+    -webkit-mask: url("dao-logo.png") center / contain no-repeat; mask: url("dao-logo.png") center / contain no-repeat; }
+
   /* ---------- fixed bar + drop-down menu (the Gele pattern) ---------- */
   .bar { position: fixed; inset: 0 0 auto 0; z-index: 20; height: var(--bar-h); background: var(--ink); color: var(--cream); }
   .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 100%; }
   .bar-logo { display: flex; align-items: baseline; gap: .55rem; text-decoration: none; }
-  .bar-logo b { font: 900 1.45rem/1 var(--f-display); font-stretch: 125%; letter-spacing: .02em; }
+  .bar-logo .logo { height: 30px; }
+  .bar-logo { align-items: center; }
   .bar-logo span { font-size: 1.05rem; color: var(--mustard); }
   .bar-right { display: flex; align-items: center; gap: .5rem; }
   .cart-btn { min-height: 44px; padding: 0 1rem; border: 0; border-radius: 999px; cursor: pointer; background: var(--mustard); color: var(--ink); font-weight: 700; font-size: .9rem; }
@@ -63,7 +68,8 @@
   /* ---------- masthead ---------- */
   main { padding-top: var(--bar-h); }
   .mast .wrap { display: grid; grid-template-columns: auto 1fr; gap: clamp(1rem, 4vw, 3rem); align-items: end; padding-top: clamp(1.2rem, 3vw, 2rem); padding-bottom: clamp(1rem, 2.5vw, 1.6rem); }
-  .wordmark { margin: 0; font: 900 clamp(5.5rem, 22vw, 17rem)/.78 var(--f-display); font-stretch: 125%; letter-spacing: -.01em; color: var(--ink); }
+  .wordmark { margin: 0; color: var(--ink); }
+  .wordmark .logo { width: clamp(16rem, 52vw, 44rem); }
   .mast-side { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; height: 100%; padding-bottom: .4rem; }
   .mast-tag { margin: 0; font: 800 clamp(1rem, 2vw, 1.35rem)/1.15 var(--f-display); text-transform: uppercase; }
   .mast-cn { margin: 0; font-size: clamp(2.2rem, 6vw, 4.5rem); line-height: 1; color: var(--red); font-weight: 700; }
@@ -154,7 +160,8 @@
   footer .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
   footer a { display: block; width: fit-content; font: 800 1.05rem/1.8 var(--f-display); text-transform: uppercase; text-decoration: none; }
   footer a:hover { color: var(--red); }
-  .foot-mark { margin: 2rem 0 0; font: 900 clamp(4rem, 18vw, 13rem)/.8 var(--f-display); font-stretch: 125%; text-transform: uppercase; }
+  .foot-mark { margin: 2rem 0 0; color: var(--ink); }
+  .foot-mark .logo { width: clamp(12rem, 45vw, 34rem); }
   .foot-note { margin: 1rem 0 0; font-size: .85rem; }
 
   /* ---------- product detail dialog ---------- */
@@ -211,13 +218,13 @@
     .d-grid { grid-template-columns: 1fr; }
     dialog.detail { width: 100vw; height: 100dvh; border-radius: 0; border: 0; }
   }
-  @media (max-width: 420px) { .pgrid { grid-template-columns: 1fr 1fr; gap: .7rem; } .pname { font-size: 1.05rem; } .bar-logo span { display: none; } }
+  @media (max-width: 420px) { .pgrid { grid-template-columns: 1fr 1fr; gap: .7rem; } .pname { font-size: 1.05rem; } .bar-logo span[lang] { display: none; } }
 </style>
 </head>
 <body>
 <header class="bar">
   <div class="wrap">
-    <a class="bar-logo" href="#top" aria-label="Dao Artisan Noodle, back to top"><b>DAO</b><span lang="zh-Hant">麵道</span></a>
+    <a class="bar-logo" href="#top" aria-label="Dao Artisan Noodle, back to top"><span class="logo" aria-hidden="true"></span><span lang="zh-Hant">麵道</span></a>
     <div class="bar-right">
       <button class="cart-btn" id="open-cart" type="button">Cart (<span id="cart-n">0</span>)</button>
       <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i></button>
@@ -236,7 +243,7 @@
 <main id="top">
   <section class="mast" aria-label="Dao Artisan Noodle">
     <div class="wrap">
-      <h1 class="wordmark">DAO</h1>
+      <h1 class="wordmark"><span class="logo" role="img" aria-label="DAO"></span></h1>
       <div class="mast-side">
         <p class="mast-tag">Artisan noodles from San Leandro, California.<br>Now on a shirt.</p>
         <p class="mast-cn" lang="zh-Hant">麵道</p>
@@ -322,7 +329,7 @@
       <div><a href="#shop">Shop</a><a href="#story">Our story</a><a href="#visit">Visit</a></div>
       <div><a href="https://www.instagram.com/daoartisannoodle/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="../">NAMGO</a></div>
     </div>
-    <p class="foot-mark">Dao</p>
+    <p class="foot-mark"><span class="logo" role="img" aria-label="DAO"></span></p>
     <p class="foot-note">Merch is sold and shipped by NAMGO. Questions about an order go to NAMGO, not the restaurant.</p>
   </div>
 </footer>
