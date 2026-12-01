@@ -154,6 +154,8 @@
   .visit dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .5rem 1.2rem; font-size: 1.05rem; }
   .visit dt { font: 800 .9rem var(--f-display); text-transform: uppercase; }
   .visit dd { margin: 0; }
+  .emblem { display: block; width: min(100%, 360px); margin: 0 auto; aspect-ratio: 1003 / 1220; background-color: var(--ink);
+    -webkit-mask: url("emblem.png") center / contain no-repeat; mask: url("emblem.png") center / contain no-repeat; }
 
   /* ---------- footer ---------- */
   footer { background: var(--mustard); color: var(--ink); padding: clamp(2rem, 5vw, 3.5rem) 0 1.6rem; }
@@ -316,7 +318,7 @@
           <dt>Hours</dt><dd><span class="todo">HOURS NEEDED</span></dd>
           <dt>Instagram</dt><dd><a href="https://www.instagram.com/daoartisannoodle/" target="_blank" rel="noopener noreferrer">@daoartisannoodle</a></dd>
         </dl>
-        <div class="ph light">PHOTO NEEDED<br>The storefront from the street</div>
+        <div class="emblem" role="img" aria-label="Dao Artisan Noodle emblem: a bowl of noodles with chopsticks, with 道麵 below and the lines 麵本勁道 and 有顏有料 either side"></div>
       </div>
     </div>
   </section>
