@@ -13,6 +13,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<script>
+  // Intro plays once per visit; skipped for reduced motion and for direct product links.
+  (function (d) {
+    d.classList.add("js");
+    var skip = location.hash || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+    try { if (sessionStorage.getItem("dao-intro")) skip = true; else sessionStorage.setItem("dao-intro", "1"); } catch (e) { /* plays anyway */ }
+    if (skip) d.classList.add("no-intro");
+  })(document.documentElement);
+</script>
 <style>
   /* Dao palette, taken from the shirt art: chili red, mustard, indigo, on cream. */
   :root {
@@ -69,7 +78,7 @@
   main { padding-top: var(--bar-h); }
   .mast .wrap { display: grid; grid-template-columns: auto 1fr; gap: clamp(1rem, 4vw, 3rem); align-items: end; padding-top: clamp(1.2rem, 3vw, 2rem); padding-bottom: clamp(1rem, 2.5vw, 1.6rem); }
   .wordmark { margin: 0; color: var(--ink); }
-  .wordmark .logo { width: clamp(16rem, 52vw, 44rem); }
+  .wordmark .logo { width: clamp(11rem, 32vw, 28rem); }
   .mast-side { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; height: 100%; padding-bottom: .4rem; }
   .mast-tag { margin: 0; font: 800 clamp(1rem, 2vw, 1.35rem)/1.15 var(--f-display); text-transform: uppercase; }
   .mast-cn { margin: 0; font-size: clamp(2.2rem, 6vw, 4.5rem); line-height: 1; color: var(--red); font-weight: 700; }
@@ -251,6 +260,28 @@
     .foot-note { grid-area: note; }
   }
 
+  /* ---------- opening animation: fade in, dim, then grow toward you ---------- */
+  .intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #0b0807; color: var(--cream); cursor: pointer;
+    animation: intro-out .75s ease-in 2.15s forwards; }
+  .intro .logo { width: min(48vw, 300px); opacity: 0; animation: intro-logo 2.9s cubic-bezier(.4, 0, .2, 1) forwards; will-change: transform, opacity; }
+  @keyframes intro-logo {
+    0%   { opacity: 0;   transform: scale(.94); }
+    24%  { opacity: 1;   transform: scale(1); }
+    50%  { opacity: 1;   transform: scale(1); }
+    68%  { opacity: .3;  transform: scale(1); }
+    100% { opacity: 0;   transform: scale(10); }
+  }
+  @keyframes intro-out { to { opacity: 0; visibility: hidden; } }
+  .no-intro .intro, .intro.done { display: none; }
+
+  /* ---------- scroll-in animation for text and cards ---------- */
+  .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .9s cubic-bezier(.16, 1, .3, 1); transition-delay: var(--d, 0s); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .intro { display: none; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
   /* ---------- small screens ---------- */
   @media (max-width: 900px) {
     .pgrid { grid-template-columns: repeat(2, 1fr); }
@@ -270,6 +301,7 @@
 </style>
 </head>
 <body>
+<div class="intro" id="intro" aria-hidden="true"><span class="logo"></span></div>
 <header class="bar">
   <div class="wrap">
     <a class="bar-logo" href="#top" aria-label="Dao Artisan Noodle, back to top"><span class="logo" aria-hidden="true"></span><span lang="zh-Hant">麵道</span></a>
@@ -535,6 +567,7 @@
         (p.availableForSale ? "Add to cart" : "Sold out") + "</button></div></article>";
     }).join("");
     renderFeature(products[0]);
+    watch(document.querySelectorAll(".pcard"), true);
     openFromLink();
   }
 
@@ -724,6 +757,26 @@
   $("close-cart").addEventListener("click", function () { $("cart").close(); });
   $("cart").addEventListener("click", function (e) { if (e.target === this) this.close(); });
   $("checkout").addEventListener("click", function () { if (cart) location.href = cart.checkoutUrl; });
+
+  /* ---------------- opening animation: tap to skip ---------------- */
+  var intro = $("intro");
+  intro.addEventListener("click", function () { intro.classList.add("done"); });
+  intro.addEventListener("animationend", function (e) { if (e.animationName === "intro-out") intro.classList.add("done"); });
+
+  /* ---------------- scroll-in animation ---------------- */
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }) : null;
+
+  function watch(nodes, stagger) {
+    Array.prototype.forEach.call(nodes, function (el, i) {
+      el.classList.add("reveal");
+      if (stagger) el.style.setProperty("--d", (i % 4) * 0.09 + "s");
+      if (io) io.observe(el); else el.classList.add("in");
+    });
+  }
+  watch(document.querySelectorAll(".mast-side, .hero-copy > div, .statement p, .statement .btn, .sec-head, .story-copy > *, .story-media, .visit dl, .emblem, footer .cols"));
+  watch(document.querySelectorAll(".feature .wrap > *"), true);
 
   /* ---------------- drop-down menu ---------------- */
   var burger = $("burger"), menu = $("menu");
