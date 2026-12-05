@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Shave Room Barber Spa Merch</title>
+<meta name="description" content="Official merch from The Shave Room Barber Spa, made and shipped by NAMGO.">
+<meta property="og:title" content="The Shave Room Barber Spa Merch">
+<meta property="og:description" content="Official merch from The Shave Room Barber Spa, made and shipped by NAMGO.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://namgo.co/shaveroom/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yesteryear&family=Playfair+Display:wght@700;800;900&family=Josefin+Sans:wght@500;600;700&family=Libre+Franklin:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js");</script>
+<style>
+  /* The Shave Room palette, taken from their embroidery spec: cream, red, navy, royal blue, on near-black. */
+  :root {
+    --black: #0d0d0f; --coal: #16161a; --coal-2: #1e1e24; --cream: #efe3cc; --cream-soft: #b9ae99;
+    --red: #c8312e; --red-press: #a32523; --navy: #1b2846; --royal: #2f5aa8;
+    --line: rgba(239, 227, 204, .22); --good: #2f6b3a;
+    --f-script: "Yesteryear", "Brush Script MT", cursive;
+    --f-display: "Playfair Display", Georgia, serif;
+    --f-label: "Josefin Sans", "Gill Sans", sans-serif;
+    --f-body: "Libre Franklin", -apple-system, "Segoe UI", sans-serif;
+    --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+    --bar-h: 64px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--black); color: var(--cream); font: 400 1rem/1.6 var(--f-body); }
+  a { color: inherit; }
+  button, select { font: inherit; }
+  :focus-visible { outline: 3px solid var(--royal); outline-offset: 2px; }
+  .wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 clamp(1rem, 3vw, 2rem); }
+  section[id] { scroll-margin-top: var(--bar-h); }
+  .disp { font-family: var(--f-display); font-weight: 900; text-transform: uppercase; letter-spacing: .02em; line-height: 1; }
+  .label { font: 600 .78rem/1.3 var(--f-label); letter-spacing: .24em; text-transform: uppercase; }
+  .todo, .sec-head .todo { background: #fff3a8; color: #16110d; padding: 0 .25em; }
+
+  /* ---------- the lockup: THE / Shave Room / BARBER SPA, set in type ---------- */
+  .lockup { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; color: var(--cream); }
+  .lockup .the { font: 900 .3em/1 var(--f-display); letter-spacing: .14em; text-transform: uppercase; display: flex; align-items: center; gap: .5em; }
+  .lockup .the::before, .lockup .the::after { content: ""; width: .32em; height: .32em; border-radius: 50%; background: var(--red); }
+  .lockup .script { font: 400 1em/1 var(--f-script); margin: .02em 0 .06em; padding: 0 .1em;
+    text-shadow: .025em .025em 0 var(--red), .05em .05em 0 var(--navy); }
+  .lockup .spa { display: flex; align-items: center; gap: .45em; font: 800 .3em/1 var(--f-display); letter-spacing: .1em; text-transform: uppercase; }
+  .lockup .spa::before, .lockup .spa::after { content: ""; width: 2.2em; height: .12em; background: linear-gradient(90deg, var(--red) 0 70%, transparent 70% 78%, var(--red) 78%); }
+  .lockup .spa::after { transform: scaleX(-1); }
+
+  /* ---------- barber pole: stripes travel up forever, like the real thing ---------- */
+  .pole { --w: 1em; position: relative; display: inline-block; width: var(--w); height: calc(var(--w) * 3.6); flex: none; }
+  .pole::before, .pole::after { content: ""; position: absolute; left: -12%; right: -12%; height: 12%; z-index: 2; border-radius: 40% 40% 12% 12%;
+    background: linear-gradient(90deg, #a99b80, var(--cream) 45%, #8f836b); }
+  .pole::before { top: 0; }
+  .pole::after { bottom: 0; transform: scaleY(-1); }
+  .pole i { position: absolute; top: 10%; bottom: 10%; left: 0; right: 0; overflow: hidden; border-radius: 3px; }
+  .pole i::before { content: ""; position: absolute; left: 0; right: 0; top: -60px; bottom: 0;
+    background: repeating-linear-gradient(-45deg, var(--red) 0 8px, var(--cream) 8px 14px, var(--royal) 14px 22px, var(--cream) 22px 28px);
+    animation: pole 1.6s linear infinite; }
+  .pole i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.45), rgba(255,255,255,.25) 35%, rgba(255,255,255,0) 55%, rgba(0,0,0,.5)); }
+  @keyframes pole { to { transform: translateY(39.6px); } } /* one stripe period: 28px at 45° = 39.6px tall */
+  @media (prefers-reduced-motion: reduce) { .pole i::before { animation: none; } }
+
+  /* striped band between sections */
+  .stripes { height: 18px; border-block: 2px solid var(--cream);
+    background: repeating-linear-gradient(-45deg, var(--red) 0 14px, var(--cream) 14px 22px, var(--navy) 22px 36px, var(--cream) 36px 44px);
+    background-size: 62.2px 100%; animation: band 3s linear infinite; }
+  @keyframes band { to { background-position: 62.2px 0; } }
+  @media (prefers-reduced-motion: reduce) { .stripes { animation: none; } }
+
+  /* ---------- fixed bar + drop-down menu ---------- */
+  .bar { position: fixed; inset: 0 0 auto 0; z-index: 20; height: var(--bar-h); background: rgba(13, 13, 15, .94); border-bottom: 1px solid var(--line); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 100%; }
+  .bar-logo { display: flex; align-items: center; gap: .6rem; text-decoration: none; }
+  .bar-logo .pole { --w: 9px; }
+  .bar-logo b { white-space: nowrap; font: 400 1.75rem/1 var(--f-script); text-shadow: 1px 1px 0 var(--red); }
+  .bar-logo small { font: 600 .62rem var(--f-label); letter-spacing: .2em; color: var(--cream-soft); }
+  .bar-right { display: flex; align-items: center; gap: .5rem; }
+  .cart-btn { white-space: nowrap; min-height: 44px; padding: 0 1rem; border: 0; border-radius: 999px; cursor: pointer; background: var(--red); color: var(--cream); font: 700 .78rem var(--f-label); letter-spacing: .14em; text-transform: uppercase; }
+  .cart-btn:hover { background: var(--red-press); }
+  .cart-btn:disabled { opacity: .5; cursor: default; }
+  .burger { width: 48px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; background: transparent; }
+  .burger i { display: block; width: 22px; height: 2px; background: var(--cream); position: relative; transition: background .2s; }
+  .burger i::before, .burger i::after { content: ""; position: absolute; left: 0; width: 22px; height: 2px; background: var(--cream); transition: transform .25s ease; }
+  .burger i::before { top: -7px; } .burger i::after { top: 7px; }
+  .burger[aria-expanded="true"] i { background: transparent; }
+  .burger[aria-expanded="true"] i::before { transform: translateY(7px) rotate(45deg); }
+  .burger[aria-expanded="true"] i::after { transform: translateY(-7px) rotate(-45deg); }
+  .menu { position: fixed; top: var(--bar-h); right: 0; z-index: 19; width: min(520px, 100vw); max-height: 0; overflow: hidden; background: var(--black); border-left: 1px solid var(--line); transition: max-height .35s ease-in-out; }
+  .menu.open { max-height: 80vh; border-bottom: 1px solid var(--line); }
+  .menu ul { list-style: none; margin: 0; padding: .6rem clamp(1rem, 3vw, 2rem) 1.6rem; }
+  .menu a { display: block; padding: .1rem 0; text-align: right; text-decoration: none; font: 400 clamp(2.6rem, 8vw, 4rem)/1.2 var(--f-script); transition: color .2s; }
+  .menu a:hover, .menu a:focus-visible { color: var(--red); }
+  @media (prefers-reduced-motion: reduce) { .menu, .burger i::before, .burger i::after { transition: none; } }
+
+  /* ---------- opening: the sign, flanked by poles; grows and fades on scroll ---------- */
+  main { padding-top: var(--bar-h); }
+  .open { position: relative; height: calc(100svh - var(--bar-h) + 30svh); background: var(--black); }
+  .open-stick { position: sticky; top: var(--bar-h); height: calc(100svh - var(--bar-h)); overflow: hidden; display: grid; place-items: center;
+    background: radial-gradient(ellipse at 50% 45%, #22222a 0%, var(--black) 70%); }
+  .open-stick::before { content: ""; position: absolute; inset: 0; opacity: .5; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .sign { position: relative; display: flex; flex-direction: column; align-items: center; gap: clamp(1rem, 3vh, 1.8rem); padding: 0 1rem; will-change: transform, opacity; }
+  .sign-row { display: flex; align-items: center; gap: clamp(1rem, 5vw, 4rem); }
+  .sign .lockup { font-size: clamp(3.6rem, 13vw, 9.5rem); }
+  .sign .pole { --w: clamp(26px, 4.2vw, 52px); }
+  .sign-rule { display: flex; align-items: center; gap: 1rem; width: min(92vw, 860px); color: var(--cream); }
+  .sign-rule::before, .sign-rule::after { content: ""; flex: 1; height: 1px; background: var(--cream); opacity: .7; }
+  .sign-rule span { font: 600 clamp(.72rem, 1.6vw, 1.05rem) var(--f-label); letter-spacing: .3em; text-transform: uppercase; white-space: nowrap; }
+  .cue { position: absolute; left: 0; right: 0; bottom: 1.2rem; margin: 0; text-align: center; font: 600 .68rem var(--f-label); letter-spacing: .3em; text-transform: uppercase; color: rgba(239, 227, 204, .7); }
+  .js .sign > * { opacity: 0; transform: translateY(14px); animation: rise .9s cubic-bezier(.16, 1, .3, 1) forwards; }
+  .js .sign > :nth-child(2) { animation-delay: .25s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @media (max-width: 560px) { .sign-row .pole { display: none; } .sign .lockup { font-size: 17vw; } }
+  @media (prefers-reduced-motion: reduce) {
+    .open { height: auto; }
+    .open-stick { position: relative; top: 0; }
+    .js .sign > * { opacity: 1; transform: none; animation: none; }
+  }
+
+  /* ---------- split hero ---------- */
+  .hero { display: grid; grid-template-columns: minmax(280px, 38%) 1fr; }
+  .hero-copy { display: flex; flex-direction: column; justify-content: center; gap: 1.8rem; padding: clamp(1.6rem, 4vw, 3rem); background: var(--navy); }
+  .hero-copy h2 { margin: .6rem 0 0; font-size: clamp(2.2rem, 4.2vw, 3.6rem); }
+  .hero-copy h2 em { display: block; font: 400 1.25em/1 var(--f-script); text-transform: none; letter-spacing: 0; color: var(--cream); text-shadow: 2px 2px 0 var(--red); margin-top: .1em; }
+  .hero-copy p { margin: .9rem 0 0; max-width: 36ch; color: #d4cab6; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.6rem; border: 1.5px solid currentColor; border-radius: 3px; font: 700 .82rem var(--f-label); letter-spacing: .2em; text-transform: uppercase; text-decoration: none; cursor: pointer; background: transparent; color: inherit; }
+  .btn:hover { background: var(--cream); color: var(--black); border-color: var(--cream); }
+  .btn.solid { background: var(--red); border-color: var(--red); color: var(--cream); }
+  .btn.solid:hover { background: var(--red-press); border-color: var(--red-press); }
+  .hero-media { min-height: clamp(300px, 40vw, 480px); display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: var(--black); }
+
+  /* placeholder boxes for photos we don't have yet */
+  .ph { position: relative; display: grid; place-items: center; align-content: center; gap: .9rem; width: 100%; height: 100%; padding: 1.5rem; text-align: center;
+    color: var(--cream-soft); font: 500 .8rem/1.4 var(--f-mono); background: var(--coal); border: 1.5px dashed var(--line); }
+  .ph .pole { --w: 14px; opacity: .85; }
+
+  /* ---------- statement ---------- */
+  .statement { padding: clamp(3rem, 8vw, 6rem) 0; background: var(--cream); color: var(--black); text-align: center; }
+  .statement .label { color: var(--red); }
+  .statement p.big { margin: 1rem auto 0; max-width: 22ch; font-size: clamp(2rem, 5vw, 3.8rem); }
+  .statement p.big em { font: 400 1.15em/1 var(--f-script); text-transform: none; letter-spacing: 0; color: var(--red); }
+  .statement .btn { margin-top: 2rem; color: var(--black); }
+  .statement .btn:hover { background: var(--black); color: var(--cream); border-color: var(--black); }
+
+  /* ---------- feature band ---------- */
+  .feature { padding: clamp(2.5rem, 6vw, 4.5rem) 0; background: var(--coal); border-block: 1px solid var(--line); }
+  .feature .wrap { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; }
+  .feature-img { width: 100%; aspect-ratio: 1; object-fit: contain; display: block; background: #fff; border-radius: 4px; }
+  .feature .ph { aspect-ratio: 1; height: auto; }
+  .kicker { margin: 0 0 .8rem; color: var(--red); }
+  .feature h2 { margin: 0; font-size: clamp(2.6rem, 6vw, 4.6rem); }
+  .f-price { margin: .8rem 0 0; font: 500 1.3rem var(--f-mono); }
+  .f-notes { margin: .5rem 0 1.4rem; color: var(--cream-soft); font-size: .95rem; }
+  .f-spec { list-style: none; margin: 0 0 1.6rem; padding: 0; display: grid; gap: .55rem; }
+  .f-spec li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding-bottom: .55rem; border-bottom: 1px solid var(--line); font-size: .95rem; }
+  .f-spec li b { font: 600 .72rem/1.9 var(--f-label); letter-spacing: .18em; text-transform: uppercase; color: var(--cream-soft); }
+  .swatches { display: flex; gap: .5rem; align-items: center; }
+  .swatches i { width: 18px; height: 18px; border-radius: 3px; border: 1px solid var(--line); }
+
+  /* ---------- shop grid ---------- */
+  .shop { padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(3rem, 7vw, 5rem); }
+  .sec-head { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.6rem; padding-bottom: .8rem; border-bottom: 1px solid var(--cream); }
+  .sec-head h2 { margin: 0; font: 400 clamp(3rem, 7vw, 5rem)/.9 var(--f-script); text-shadow: 2px 2px 0 var(--red); }
+  .sec-head span { color: var(--cream-soft); }
+  .pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: clamp(.8rem, 2vw, 1.4rem); }
+  .pcard { display: flex; flex-direction: column; }
+  .popen { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .popen:disabled { cursor: default; }
+  .pthumb { position: relative; aspect-ratio: 1; overflow: hidden; display: grid; place-items: center; background: var(--coal); border: 1px solid var(--line); border-radius: 4px; }
+  .pcard.has-img .pthumb { background: #fff; }
+  .pthumb img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform .35s ease; }
+  .pthumb .ph { border: 0; }
+  .popen:hover .pthumb img { transform: scale(1.04); }
+  @media (prefers-reduced-motion: reduce) { .pthumb img { transition: none; } .popen:hover .pthumb img { transform: none; } }
+  .pbody { display: flex; flex-direction: column; gap: .3rem; flex: 1; padding: .9rem .1rem 0; }
+  .pname { margin: 0; font: 800 1.15rem/1.1 var(--f-display); text-transform: uppercase; letter-spacing: .03em; }
+  .popen:not(:disabled):hover .pname { color: var(--red); }
+  .pprice { font: 500 1rem var(--f-mono); }
+  .pdate { font-size: .8rem; color: var(--cream-soft); }
+  .pick { width: 100%; min-height: 44px; margin-top: .5rem; padding: 0 .6rem; color: var(--cream); background: var(--coal); border: 1px solid var(--line); border-radius: 3px; }
+  .padd { width: 100%; min-height: 46px; margin-top: .5rem; cursor: pointer; border: 1.5px solid var(--cream); border-radius: 3px; background: transparent; color: var(--cream); font: 700 .78rem var(--f-label); letter-spacing: .2em; text-transform: uppercase; }
+  .padd:hover:not(:disabled) { background: var(--red); border-color: var(--red); }
+  .pbody .pick { margin-top: auto; }
+  .pbody .padd:not(.pick + .padd) { margin-top: auto; }
+  .pbody .pdate:last-of-type { margin-bottom: .6rem; }
+  .padd:disabled { opacity: .5; cursor: not-allowed; }
+  .padd.added { background: var(--good); border-color: var(--good); opacity: 1; }
+  .state { padding: 1rem 0 2rem; }
+  .state h2 { margin: 0 0 .4rem; font: 900 2rem/1 var(--f-display); text-transform: uppercase; }
+  .state p { margin: 0; max-width: 52ch; }
+
+  /* ---------- story ---------- */
+  .story { background: var(--navy); }
+  .story .wrap { display: grid; grid-template-columns: 1fr 1fr; padding: 0; max-width: none; }
+  .story-copy { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 3.5rem); }
+  .story-copy h2 { margin: 0 0 1rem; font: 400 clamp(2.8rem, 6vw, 4.4rem)/.95 var(--f-script); text-shadow: 2px 2px 0 var(--red); }
+  .story-copy p { margin: 0 auto .8rem; max-width: 44ch; color: #d4cab6; }
+  .story-motto { margin-top: 1.2rem !important; color: var(--cream) !important; }
+  .story-media { min-height: 420px; background: var(--black); }
+
+  /* ---------- visit ---------- */
+  .visit { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
+  .visit .grid { display: grid; grid-template-columns: max-content 1fr; gap: clamp(1.5rem, 6vw, 5rem); align-items: center; }
+  .visit dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .7rem 1.4rem; font-size: 1.05rem; }
+  .visit dt { font: 600 .74rem/1.9 var(--f-label); letter-spacing: .2em; text-transform: uppercase; color: var(--cream-soft); }
+  .visit dd { margin: 0; }
+  .visit-sign { display: flex; align-items: center; justify-content: center; gap: clamp(1rem, 3vw, 2rem); }
+  .visit-sign .pole { --w: 30px; }
+  .visit-sign .lockup { font-size: clamp(2.6rem, 6vw, 4.2rem); }
+
+  /* ---------- footer: the framed motto band from their sheet ---------- */
+  footer { padding: clamp(2rem, 5vw, 3.5rem) 0 1.6rem; border-top: 1px solid var(--line); }
+  .motto { display: grid; grid-template-columns: 56px 1fr 56px; align-items: stretch; border: 1.5px solid var(--cream); margin-bottom: 2rem; }
+  .motto > span { display: grid; place-items: center; padding: .9rem .6rem; text-align: center; }
+  .motto > span + span { border-left: 1.5px solid var(--cream); }
+  .motto .txt { font: 600 clamp(.66rem, 1.6vw, .95rem)/1.5 var(--f-label); letter-spacing: .26em; text-transform: uppercase; }
+  .motto svg { width: 26px; height: 26px; }
+  footer .cols { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; }
+  footer nav a { display: inline-block; margin-right: 1.4rem; font: 600 .8rem/2.4 var(--f-label); letter-spacing: .2em; text-transform: uppercase; text-decoration: none; }
+  footer nav a:hover { color: var(--red); }
+  .foot-note { margin: 1.2rem 0 0; font-size: .82rem; color: var(--cream-soft); }
+
+  /* ---------- product detail dialog ---------- */
+  dialog.detail { width: min(1000px, 100vw); max-width: 100vw; max-height: 100dvh; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--black); color: var(--cream); }
+  dialog.detail::backdrop { background: rgba(0, 0, 0, .7); }
+  .d-close { position: sticky; top: 0; z-index: 2; display: flex; justify-content: flex-end; height: 0; }
+  .x { min-width: 44px; min-height: 44px; border: 0; background: transparent; color: var(--cream); cursor: pointer; font-size: 1.5rem; }
+  .d-close .x { margin: .5rem; background: var(--coal); border: 1px solid var(--line); border-radius: 50%; }
+  .d-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1rem, 3vw, 2rem); padding: clamp(1rem, 3vw, 2rem); }
+  .d-main { width: 100%; aspect-ratio: 1; object-fit: contain; display: block; background: #fff; border-radius: 4px; }
+  .d-thumbs { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
+  .d-thumbs button { width: 64px; height: 64px; padding: 0; overflow: hidden; cursor: pointer; background: #fff; border: 2px solid transparent; border-radius: 4px; }
+  .d-thumbs button[aria-current="true"] { border-color: var(--red); }
+  .d-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .d-info h2 { margin: 0 0 .5rem; padding-right: 2.6rem; font: 900 clamp(1.9rem, 4vw, 2.8rem)/1 var(--f-display); text-transform: uppercase; }
+  .d-price { margin-bottom: .5rem; font: 500 1.2rem var(--f-mono); }
+  .d-info .pick { margin: 1rem 0 .5rem; }
+  .d-desc { margin-top: 1.2rem; color: #d4cab6; }
+  .d-desc p { margin: 0 0 .7rem; }
+  .size-guide { margin-top: 1.4rem; padding: 1rem 1rem .6rem; background: var(--coal); border: 1px solid var(--line); border-radius: 4px; }
+  .size-guide h3 { margin: 0 0 .2rem; font: 800 1.2rem/1 var(--f-display); text-transform: uppercase; color: var(--cream); }
+  .size-guide .size-note { margin: .4rem 0 .6rem; font-size: .8rem; color: var(--cream-soft); }
+  .size-guide table { width: 100%; border-collapse: collapse; font: 500 .82rem/1.2 var(--f-mono); font-variant-numeric: tabular-nums; }
+  .size-guide th, .size-guide td { padding: .5rem .3rem; text-align: center; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .size-guide thead th { font: 600 .66rem/1 var(--f-label); letter-spacing: .12em; text-transform: uppercase; color: var(--cream-soft); border-bottom: 1px solid var(--cream); }
+  .size-guide tbody th { font: 800 .95rem var(--f-display); text-align: left; }
+
+  /* ---------- cart drawer ---------- */
+  dialog.cart { width: min(440px, 100vw); max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0 0 0 auto; padding: 0; border: 0; border-left: 1px solid var(--line); background: var(--black); color: var(--cream); }
+  dialog.cart::backdrop { background: rgba(0, 0, 0, .65); }
+  .cart-in { display: flex; flex-direction: column; height: 100%; }
+  .cart-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.2rem; border-bottom: 1px solid var(--line); }
+  .cart-head h2 { margin: 0; font: 400 2.2rem/1 var(--f-script); text-shadow: 2px 2px 0 var(--red); }
+  .lines { flex: 1; overflow: auto; padding: .4rem 1.2rem; }
+  .line { display: grid; grid-template-columns: 64px 1fr auto; gap: .8rem; align-items: center; padding: .8rem 0; border-bottom: 1px solid var(--line); }
+  .line img, .line .noimg { width: 64px; height: 64px; object-fit: cover; border-radius: 4px; background: #fff; }
+  .line b { display: block; font-size: .92rem; font-weight: 700; }
+  .line small { display: block; color: var(--cream-soft); }
+  .qty { display: flex; align-items: center; gap: .15rem; margin-top: .25rem; }
+  .qty button { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 3px; background: transparent; color: var(--cream); cursor: pointer; }
+  .qty span { min-width: 1.6rem; text-align: center; font-family: var(--f-mono); }
+  .cart-foot { padding: 1rem 1.2rem calc(1rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+  .sum { display: flex; justify-content: space-between; margin-bottom: .2rem; font: 500 1rem var(--f-mono); }
+  .cart-foot p { margin: 0 0 .8rem; font-size: .8rem; color: var(--cream-soft); }
+  .pill { width: 100%; min-height: 50px; border: 0; border-radius: 3px; cursor: pointer; background: var(--red); color: var(--cream); font: 700 .9rem var(--f-label); letter-spacing: .2em; text-transform: uppercase; }
+  .pill:hover { background: var(--red-press); }
+  .empty { padding: 2rem 0; }
+  .err { color: #ff8a80; font-size: .85rem; margin: 0 0 .6rem; }
+
+  /* ---------- scroll-in animation ---------- */
+  .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .9s cubic-bezier(.16, 1, .3, 1); transition-delay: var(--d, 0s); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
+
+  /* ---------- small screens ---------- */
+  @media (max-width: 900px) {
+    .hero, .feature .wrap, .story .wrap, .visit .grid { grid-template-columns: 1fr; }
+    .hero-media { min-height: 0; aspect-ratio: 4 / 3; }
+    .story-media { min-height: 0; aspect-ratio: 16 / 9; }
+    .visit-sign { justify-content: flex-start; }
+  }
+  @media (max-width: 720px) {
+    .d-grid { grid-template-columns: 1fr; }
+    dialog.detail { width: 100vw; height: 100dvh; border-radius: 0; border: 0; }
+    .pgrid { grid-template-columns: 1fr 1fr; gap: .8rem; }
+    .pname { font-size: 1rem; }
+    .bar-logo small { display: none; }
+    .bar-logo b { font-size: 1.45rem; }
+    .visit-sign { justify-content: center; }
+    .motto { grid-template-columns: 40px 1fr 40px; }
+    .motto svg { width: 20px; height: 20px; }
+    .visit-sign .pole { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="bar-logo" href="#top" aria-label="The Shave Room Barber Spa, back to top"><span class="pole" aria-hidden="true"><i></i></span><b>The Shave Room</b><small>Barber Spa</small></a>
+    <div class="bar-right">
+      <button class="cart-btn" id="open-cart" type="button">Cart (<span id="cart-n">0</span>)</button>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i></button>
+    </div>
+  </div>
+</header>
+<nav class="menu" id="menu" aria-label="Page sections">
+  <ul>
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#story">Our story</a></li>
+    <li><a href="#visit">Visit</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main id="top">
+  <section class="open" id="opening" aria-label="The Shave Room Barber Spa">
+    <div class="open-stick" id="open-stick">
+      <div class="sign" id="sign">
+        <div class="sign-row">
+          <span class="pole" aria-hidden="true"><i></i></span>
+          <h1 class="lockup" aria-label="The Shave Room Barber Spa"><span class="the" aria-hidden="true">The</span><span class="script" aria-hidden="true">Shave Room</span><span class="spa" aria-hidden="true">Barber Spa</span></h1>
+          <span class="pole" aria-hidden="true"><i></i></span>
+        </div>
+        <p class="sign-rule"><span>Groom &bull; Relax &bull; Look sharp</span></p>
+      </div>
+      <p class="cue" id="cue" aria-hidden="true">Scroll</p>
+    </div>
+  </section>
+  <div class="stripes" role="presentation"></div>
+
+  <section class="hero" aria-label="Featured">
+    <div class="hero-copy">
+      <div>
+        <p class="label">Official merch</p>
+        <h2 class="disp">Look sharp <em>off the chair.</em></h2>
+        <p>Embroidered pieces from The Shave Room Barber Spa, sold and shipped by NAMGO. Free shipping in the US.</p>
+      </div>
+      <div><a class="btn solid" href="#shop">Shop now</a></div>
+    </div>
+    <div class="hero-media">
+      <div class="ph"><span class="pole" aria-hidden="true"><i></i></span>Photo coming<br>close-up of the embroidery</div>
+      <div class="ph"><span class="pole" aria-hidden="true"><i></i></span>Photo coming<br>inside the shop</div>
+    </div>
+  </section>
+
+  <section class="statement" aria-label="About the merch">
+    <div class="wrap">
+      <p class="label">The Shave Room</p>
+      <p class="big disp">Traditional craftsmanship. <em>Modern grooming.</em></p>
+      <a class="btn" href="#story">Our story</a>
+    </div>
+  </section>
+
+  <section class="feature" id="feature" aria-label="Featured product">
+    <div class="wrap">
+      <div id="f-media"><div class="ph"><span class="pole" aria-hidden="true"><i></i></span>Photo coming<br>quarter zip, front and back</div></div>
+      <div>
+        <p class="kicker label">The first drop</p>
+        <h2 class="disp" id="f-title">The Quarter Zip</h2>
+        <p class="f-price" id="f-price" hidden></p>
+        <p class="f-notes" id="f-notes">Coming soon &middot; Free US shipping</p>
+        <ul class="f-spec" id="f-spec">
+          <li><b>Left chest</b><span>Barber pole, embroidered</span></li>
+          <li><b>Right chest</b><span>The Shave Room script logo</span></li>
+          <li><b>Back</b><span>Full logo, about 10&Prime; wide</span></li>
+          <li><b>Thread</b><span class="swatches"><i style="background:#efe3cc" title="Cream"></i><i style="background:#c8312e" title="Red"></i><i style="background:#1b2846" title="Navy"></i><i style="background:#2f5aa8" title="Royal blue"></i></span></li>
+        </ul>
+        <button class="btn" id="f-open" type="button" disabled>Coming soon</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="shop" id="shop" aria-label="Shop">
+    <div class="wrap">
+      <div class="sec-head"><h2>Shop</h2><span class="label">Free US shipping</span></div>
+      <div class="pgrid" id="pgrid" aria-live="polite"></div>
+      <div class="state" id="state" hidden></div>
+    </div>
+  </section>
+  <div class="stripes" role="presentation"></div>
+
+  <section class="story" id="story" aria-label="Our story">
+    <div class="wrap">
+      <div class="story-copy">
+        <h2>Our story</h2>
+        <p><span class="todo">Story goes here: when the shop opened, who's behind the chair, and what a visit feels like. Three or four sentences from the owner.</span></p>
+        <p class="story-motto label">Groom &bull; Relax &bull; Look sharp</p>
+      </div>
+      <div class="story-media"><div class="ph"><span class="pole" aria-hidden="true"><i></i></span>Photo coming<br>the barbers at work</div></div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit" aria-label="Visit">
+    <div class="wrap">
+      <div class="sec-head"><h2>Visit</h2><span class="label"><span class="todo">City, State</span></span></div>
+      <div class="grid">
+        <dl>
+          <dt>Address</dt><dd><span class="todo">Street address</span></dd>
+          <dt>Hours</dt><dd><span class="todo">Opening hours</span></dd>
+          <dt>Phone</dt><dd><span class="todo">Phone number</span></dd>
+          <dt>Book</dt><dd><span class="todo">Booking link</span></dd>
+          <dt>Instagram</dt><dd><span class="todo">@handle</span></dd>
+        </dl>
+        <div class="visit-sign" aria-hidden="true">
+          <span class="pole"><i></i></span>
+          <span class="lockup"><span class="the">The</span><span class="script">Shave Room</span><span class="spa">Barber Spa</span></span>
+          <span class="pole"><i></i></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="motto">
+      <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.2 16 19 3M15.8 16 5 3"/></svg></span>
+      <span class="txt">Traditional craftsmanship &bull; Modern grooming</span>
+      <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.2 16 19 3M15.8 16 5 3"/></svg></span>
+    </div>
+    <div class="cols">
+      <nav aria-label="Footer"><a href="#shop">Shop</a><a href="#story">Our story</a><a href="#visit">Visit</a><a href="../">NAMGO</a></nav>
+    </div>
+    <p class="foot-note">Merch is sold and shipped by NAMGO. Questions about an order go to NAMGO, not the barbershop.</p>
+  </div>
+</footer>
+
+<dialog class="detail" id="detail" aria-labelledby="d-title">
+  <div class="d-close"><button class="x" id="close-detail" type="button" aria-label="Close product details">×</button></div>
+  <div class="d-grid">
+    <div>
+      <img class="d-main" id="d-main" alt="">
+      <div class="d-thumbs" id="d-thumbs"></div>
+    </div>
+    <div class="d-info">
+      <h2 id="d-title"></h2>
+      <div class="d-price" id="d-price"></div>
+      <div id="d-notes"></div>
+      <div id="d-pick"></div>
+      <button class="padd" id="d-add" type="button"></button>
+      <div class="d-desc" id="d-desc"></div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="cart" id="cart" aria-labelledby="cart-title">
+  <div class="cart-in">
+    <div class="cart-head">
+      <h2 id="cart-title">Your cart</h2>
+      <button class="x" id="close-cart" type="button" aria-label="Close cart">×</button>
+    </div>
+    <div class="lines" id="lines"></div>
+    <div class="cart-foot" id="cart-foot" hidden>
+      <div class="sum"><span>Subtotal</span><span id="subtotal"></span></div>
+      <p>Shipping is free. Tax is worked out at checkout.</p>
+      <p class="err" id="cart-err" hidden></p>
+      <button class="pill" id="checkout" type="button">Checkout</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- connect the real store here ----------------
+     domain:     the store's xxxx.myshopify.com address
+     token:      its public Storefront API token (safe to publish; it can
+                 only read products and build carts)
+     collection: the collection that holds this shop's products
+
+     Until the collection has products, the grid shows the placeholder
+     cards in PLACEHOLDERS below; they switch to the real ones by themselves. Sample products
+     only ever appear on localhost, so they can't reach the live site.
+
+     Delivery dates: tag a Shopify product "arrives-9" to show a date nine
+     days from today. No tag means no date, rather than a made-up one.
+     Tag a product "leadtime-15-21" to show "Made to order · 15–21 days"
+     on the product and again in the cart, before checkout.             */
+  var CONFIG = { domain: "zxitbq-ya.myshopify.com", token: "d01b5f08ea8636b8355c332b7777f953", collection: "the-shave-room" };
+  var API_VERSION = "2026-10";
+
+  var local = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  var sample = !CONFIG.domain && local;
+  var live = !!CONFIG.domain || sample;
+  var endpoint = sample ? "https://mock.shop/api"
+    : "https://" + CONFIG.domain + "/api/" + API_VERSION + "/graphql.json";
+  var CART_KEY = "namgo-shaveroom-cart";
+
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function money(m) {
+    return Number(m.amount).toLocaleString("en-US", { style: "currency", currency: m.currencyCode || "USD" });
+  }
+  function store(value) {
+    try {
+      if (value === undefined) return localStorage.getItem(CART_KEY);
+      if (value === null) localStorage.removeItem(CART_KEY);
+      else localStorage.setItem(CART_KEY, value);
+    } catch (e) { /* private window: the cart lasts as long as the page */ }
+    return null;
+  }
+
+  function gql(query, variables) {
+    var headers = { "Content-Type": "application/json" };
+    if (CONFIG.token) headers["X-Shopify-Storefront-Access-Token"] = CONFIG.token;
+    return fetch(endpoint, { method: "POST", headers: headers, body: JSON.stringify({ query: query, variables: variables || {} }) })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (j) { if (j.errors) throw new Error(j.errors[0].message); return j.data; });
+  }
+
+  var PRODUCT = "id handle title tags availableForSale descriptionHtml featuredImage { url altText } " +
+    "images(first: 10) { nodes { url altText } } " +
+    "variants(first: 50) { nodes { id title availableForSale price { amount currencyCode } } }";
+  var CART = "id checkoutUrl totalQuantity cost { subtotalAmount { amount currencyCode } } " +
+    "lines(first: 50) { nodes { id quantity merchandise { ... on ProductVariant { title " +
+    "image { url altText } price { amount currencyCode } product { title tags } } } } }";
+
+  function showState(title, text) {
+    $("pgrid").hidden = true;
+    var s = $("state");
+    s.hidden = false;
+    s.innerHTML = "<h2>" + esc(title) + "</h2><p>" + esc(text) + "</p>";
+  }
+
+  /* ---------------- products ---------------- */
+  var variants = {};
+  var catalog = {};
+
+  function arrival(tags) {
+    for (var i = 0; i < tags.length; i++) {
+      var m = /^arrives-(\d{1,3})$/.exec(tags[i]);
+      if (m) {
+        var d = new Date();
+        d.setDate(d.getDate() + Number(m[1]));
+        return "Arrives by " + d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+      }
+    }
+    return "";
+  }
+
+  function leadtime(tags) {
+    for (var i = 0; i < tags.length; i++) {
+      var m = /^leadtime-(\d{1,3})-(\d{1,3})$/.exec(tags[i]);
+      if (m) return "Made to order · " + m[1] + "–" + m[2] + " days";
+    }
+    return "";
+  }
+
+  /* names from The Shave Room's own merch sheet; no prices until they're set in Shopify */
+  var PLACEHOLDERS = ["Quarter Zip", "Premium T-Shirt", "Classic T-Shirt", "Hoodie", "Snapback Cap", "Beanie"];
+
+  function renderPlaceholders() {
+    $("pgrid").innerHTML = PLACEHOLDERS.map(function (name) {
+      return '<article class="pcard"><button class="popen" type="button" disabled tabindex="-1" aria-hidden="true">' +
+        '<div class="pthumb"><div class="ph"><span class="pole"><i></i></span>Photo coming</div></div></button>' +
+        '<div class="pbody"><h2 class="pname">' + esc(name) + '</h2><div class="pdate">Coming soon</div>' +
+        '<button class="padd" type="button" disabled>Coming soon</button></div></article>';
+    }).join("");
+    watch(document.querySelectorAll(".pcard"), true);
+  }
+
+  function render(products) {
+    if (!products.length) { renderPlaceholders(); return; }
+    $("pgrid").innerHTML = products.map(function (p, i) {
+      var vs = p.variants.nodes;
+      catalog[p.id] = p;
+      vs.forEach(function (v) { variants[v.id] = v; });
+      var first = vs.filter(function (v) { return v.availableForSale; })[0] || vs[0];
+      var img = p.featuredImage;
+      var thumb = img ? '<img src="' + esc(img.url + (img.url.indexOf("?") < 0 ? "?" : "&") + "width=600") + '" alt="' + esc(img.altText || p.title) + '" loading="lazy">' : esc(p.title);
+      var pick = vs.length > 1
+        ? '<select class="pick" aria-label="Choose an option for ' + esc(p.title) + '">' + vs.map(function (v) {
+            return '<option value="' + esc(v.id) + '"' + (v.id === first.id ? " selected" : "") + (v.availableForSale ? "" : " disabled") + ">" +
+              esc(v.title) + (v.availableForSale ? "" : " (sold out)") + "</option>";
+          }).join("") + "</select>"
+        : "";
+      var date = arrival(p.tags || []);
+      var lead = leadtime(p.tags || []);
+      return '<article class="pcard' + (img ? " has-img" : "") + '" style="--i:' + i + '">' +
+        '<button class="popen" type="button" data-p="' + esc(p.id) + '" aria-label="View details for ' + esc(p.title) + '">' +
+        '<div class="pthumb">' + thumb + "</div></button>" +
+        '<div class="pbody"><button class="popen" type="button" data-p="' + esc(p.id) + '"><h2 class="pname">' + esc(p.title) + "</h2></button>" +
+        '<div class="pprice">' + money(first.price) + "</div>" +
+        (lead ? '<div class="pdate">' + esc(lead) + "</div>" : "") +
+        (date ? '<div class="pdate">' + esc(date) + "</div>" : "") + pick +
+        '<button class="padd" type="button" data-v="' + esc(first.id) + '"' + (p.availableForSale ? "" : " disabled") + ">" +
+        (p.availableForSale ? "Add to cart" : "Sold out") + "</button></div></article>";
+    }).join("");
+    renderFeature(products[0]);
+    watch(document.querySelectorAll(".pcard"), true);
+    openFromLink();
+  }
+
+  /* ---------------- featured product band ---------------- */
+  function renderFeature(p) {
+    if (!p) return;
+    var img = p.images.nodes[0] || p.featuredImage;
+    if (img) $("f-media").innerHTML = '<img class="feature-img" src="' + esc(sized(img.url, 1200)) + '" alt="' + esc(img.altText || p.title) + '">';
+    $("f-title").textContent = p.title;
+    // the embroidery spec is the quarter zip's; hide it for anything else
+    $("f-spec").hidden = !/quarter zip/i.test(p.title);
+    $("f-price").hidden = false;
+    var vs = p.variants.nodes;
+    var first = vs.filter(function (v) { return v.availableForSale; })[0] || vs[0];
+    $("f-price").textContent = money(first.price);
+    $("f-notes").textContent = [leadtime(p.tags || []), "Free US shipping"].filter(Boolean).join(" · ");
+    $("f-open").textContent = "See the details";
+    $("f-open").disabled = false;
+    $("f-open").onclick = function () { openDetail(p); };
+  }
+
+  /* ---------------- product detail ---------------- */
+  function sized(url, width) {
+    return url + (url.indexOf("?") < 0 ? "?" : "&") + "width=" + width;
+  }
+
+  function showImage(img, title) {
+    var main = $("d-main");
+    main.src = sized(img.url, 1000);
+    main.alt = img.altText || title;
+    Array.prototype.forEach.call($("d-thumbs").children, function (b) {
+      b.setAttribute("aria-current", b.dataset.url === img.url ? "true" : "false");
+    });
+  }
+
+  function openDetail(p) {
+    var imgs = p.images.nodes.length ? p.images.nodes : (p.featuredImage ? [p.featuredImage] : []);
+    var vs = p.variants.nodes;
+    var first = vs.filter(function (v) { return v.availableForSale; })[0] || vs[0];
+    var notes = [leadtime(p.tags || []), arrival(p.tags || [])].filter(Boolean);
+
+    $("d-title").textContent = p.title;
+    $("d-price").textContent = money(first.price);
+    $("d-notes").innerHTML = notes.map(function (n) { return '<div class="pdate">' + esc(n) + "</div>"; }).join("");
+    $("d-desc").innerHTML = p.descriptionHtml; // written by us in Shopify admin
+
+    $("d-main").hidden = !imgs.length;
+    $("d-thumbs").innerHTML = imgs.length < 2 ? "" : imgs.map(function (img) {
+      return '<button type="button" data-url="' + esc(img.url) + '" data-alt="' + esc(img.altText || "") + '" aria-label="Show photo: ' + esc(img.altText || p.title) + '">' +
+        '<img src="' + esc(sized(img.url, 160)) + '" alt=""></button>';
+    }).join("");
+    if (imgs.length) showImage(imgs[0], p.title);
+
+    $("d-pick").innerHTML = vs.length > 1
+      ? '<select class="pick" id="d-select" aria-label="Choose an option">' + vs.map(function (v) {
+          return '<option value="' + esc(v.id) + '"' + (v.id === first.id ? " selected" : "") + (v.availableForSale ? "" : " disabled") + ">" +
+            esc(v.title) + (v.availableForSale ? "" : " (sold out)") + "</option>";
+        }).join("") + "</select>"
+      : "";
+
+    var add = $("d-add");
+    add.dataset.v = first.id;
+    add.disabled = !p.availableForSale;
+    add.classList.remove("added");
+    add.textContent = p.availableForSale ? "Add to cart" : "Sold out";
+
+    if (!$("detail").open) $("detail").showModal();
+    $("detail").scrollTop = 0;
+    try { history.replaceState(null, "", "#" + p.handle); } catch (e) { /* sharing link only */ }
+  }
+
+  function openFromLink() {
+    var handle = decodeURIComponent(location.hash.slice(1));
+    if (!handle) return;
+    Object.keys(catalog).some(function (id) {
+      if (catalog[id].handle !== handle) return false;
+      openDetail(catalog[id]);
+      return true;
+    });
+  }
+
+  window.addEventListener("hashchange", openFromLink);
+
+  $("d-thumbs").addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (b) showImage({ url: b.dataset.url, altText: b.dataset.alt }, $("d-title").textContent);
+  });
+  $("d-pick").addEventListener("change", function (e) {
+    var v = variants[e.target.value];
+    $("d-add").dataset.v = v.id;
+    $("d-price").textContent = money(v.price);
+  });
+  $("d-add").addEventListener("click", function () {
+    var btn = this;
+    btn.disabled = true;
+    addLine(btn.dataset.v).then(function () {
+      btn.textContent = "Added ✓";
+      btn.classList.add("added");
+      window.setTimeout(function () { btn.textContent = "Add to cart"; btn.classList.remove("added"); btn.disabled = false; }, 1200);
+    }).catch(function () {
+      btn.textContent = "Try again";
+      btn.disabled = false;
+    });
+  });
+  $("close-detail").addEventListener("click", function () { $("detail").close(); });
+  $("detail").addEventListener("click", function (e) { if (e.target === this) this.close(); });
+  $("detail").addEventListener("close", function () {
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* sharing link only */ }
+  });
+
+  $("pgrid").addEventListener("change", function (e) {
+    if (!e.target.classList.contains("pick")) return;
+    var card = e.target.closest(".pcard");
+    var v = variants[e.target.value];
+    card.querySelector(".padd").dataset.v = v.id;
+    card.querySelector(".pprice").textContent = money(v.price);
+  });
+
+  $("pgrid").addEventListener("click", function (e) {
+    var open = e.target.closest(".popen");
+    if (open) { openDetail(catalog[open.dataset.p]); return; }
+    var btn = e.target.closest(".padd");
+    if (!btn || btn.disabled) return;
+    btn.disabled = true;
+    addLine(btn.dataset.v).then(function () {
+      btn.textContent = "Added ✓";
+      btn.classList.add("added");
+      window.setTimeout(function () { btn.textContent = "Add to cart"; btn.classList.remove("added"); btn.disabled = false; }, 1200);
+    }).catch(function () {
+      btn.textContent = "Try again";
+      btn.disabled = false;
+    });
+  });
+
+  /* ---------------- cart ---------------- */
+  var cart = null;
+
+  function paint() {
+    var lines = cart ? cart.lines.nodes : [];
+    $("cart-n").textContent = cart ? cart.totalQuantity : 0;
+    $("cart-foot").hidden = !lines.length;
+    $("cart-err").hidden = true;
+    if (!lines.length) { $("lines").innerHTML = '<p class="empty">Your cart is empty.</p>'; return; }
+    $("subtotal").textContent = money(cart.cost.subtotalAmount);
+    $("lines").innerHTML = lines.map(function (l) {
+      var m = l.merchandise;
+      var option = m.title === "Default Title" ? "" : "<small>" + esc(m.title) + "</small>";
+      var lead = leadtime(m.product.tags || []);
+      if (lead) option += "<small>" + esc(lead) + "</small>";
+      var img = m.image ? '<img src="' + esc(m.image.url) + '" alt="">' : '<div class="noimg"></div>';
+      return '<div class="line">' + img + "<div><b>" + esc(m.product.title) + "</b>" + option +
+        '<div class="qty"><button type="button" data-line="' + esc(l.id) + '" data-q="' + (l.quantity - 1) + '" aria-label="Remove one ' + esc(m.product.title) + '">−</button>' +
+        "<span>" + l.quantity + "</span>" +
+        '<button type="button" data-line="' + esc(l.id) + '" data-q="' + (l.quantity + 1) + '" aria-label="Add one ' + esc(m.product.title) + '">+</button></div></div>' +
+        "<small>" + money(m.price) + "</small></div>";
+    }).join("");
+  }
+
+  function setCart(c) {
+    cart = c;
+    store(c ? c.id : null);
+    paint();
+  }
+
+  function check(payload) {
+    if (payload.userErrors && payload.userErrors.length) throw new Error(payload.userErrors[0].message);
+    return payload.cart;
+  }
+
+  function addLine(variantId) {
+    var lines = [{ merchandiseId: variantId, quantity: 1 }];
+    var go = cart
+      ? gql("mutation($id: ID!, $lines: [CartLineInput!]!) { cartLinesAdd(cartId: $id, lines: $lines) { cart { " + CART + " } userErrors { message } } }", { id: cart.id, lines: lines })
+          .then(function (d) { return check(d.cartLinesAdd); })
+      : gql("mutation($lines: [CartLineInput!]) { cartCreate(input: { lines: $lines }) { cart { " + CART + " } userErrors { message } } }", { lines: lines })
+          .then(function (d) { return check(d.cartCreate); });
+    return go.then(setCart);
+  }
+
+  $("lines").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-line]");
+    if (!b) return;
+    gql("mutation($id: ID!, $lines: [CartLineUpdateInput!]!) { cartLinesUpdate(cartId: $id, lines: $lines) { cart { " + CART + " } userErrors { message } } }",
+      { id: cart.id, lines: [{ id: b.dataset.line, quantity: Number(b.dataset.q) }] })
+      .then(function (d) { setCart(check(d.cartLinesUpdate)); })
+      .catch(function () { $("cart-err").textContent = "That didn't update. Please try again."; $("cart-err").hidden = false; });
+  });
+
+  $("open-cart").addEventListener("click", function () { $("cart").showModal(); });
+  $("close-cart").addEventListener("click", function () { $("cart").close(); });
+  $("cart").addEventListener("click", function (e) { if (e.target === this) this.close(); });
+  $("checkout").addEventListener("click", function () { if (cart) location.href = cart.checkoutUrl; });
+
+  /* ---------------- scroll-in animation ---------------- */
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }) : null;
+
+  function watch(nodes, stagger) {
+    Array.prototype.forEach.call(nodes, function (el, i) {
+      el.classList.add("reveal");
+      if (stagger) el.style.setProperty("--d", (i % 4) * 0.09 + "s");
+      if (io) io.observe(el); else el.classList.add("in");
+    });
+  }
+  watch(document.querySelectorAll(".hero-copy > div, .statement .wrap > *, .sec-head, .story-copy > *, .story-media, .visit dl, .visit-sign, .motto"));
+  watch(document.querySelectorAll(".feature .wrap > *"), true);
+
+  /* ---------------- opening: the sign grows and fades as you scroll ---------------- */
+  (function () {
+    var box = $("opening"), stick = $("open-stick"), sign = $("sign"), cue = $("cue");
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var queued = false;
+    function tick() {
+      queued = false;
+      var span = box.offsetHeight - stick.offsetHeight + stick.offsetHeight * 0.6;
+      var p = Math.min(1, Math.max(0, scrollY / span));
+      sign.style.transform = "scale(" + (1 + 1.2 * p) + ")";
+      sign.style.opacity = Math.max(0, 1 - 1.3 * p);
+      cue.style.opacity = Math.max(0, 1 - 4 * p);
+    }
+    addEventListener("scroll", function () { if (!queued) { queued = true; requestAnimationFrame(tick); } }, { passive: true });
+    addEventListener("resize", tick);
+    tick();
+  })();
+
+  /* ---------------- drop-down menu ---------------- */
+  var burger = $("burger"), menu = $("menu");
+  function setMenu(open) {
+    menu.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+  burger.addEventListener("click", function () { setMenu(!menu.classList.contains("open")); });
+  menu.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && menu.classList.contains("open")) { setMenu(false); burger.focus(); }
+  });
+  document.addEventListener("click", function (e) {
+    if (menu.classList.contains("open") && !menu.contains(e.target) && !burger.contains(e.target)) setMenu(false);
+  });
+
+  /* ---------------- start ---------------- */
+  paint();
+
+  if (!live) {
+    $("open-cart").disabled = true;
+    renderPlaceholders();
+    return;
+  }
+
+  var load = sample
+    ? gql("{ products(first: 8) { nodes { " + PRODUCT + " } } }").then(function (d) { return d.products.nodes; })
+    : gql("query($h: String!) { collection(handle: $h) { products(first: 48) { nodes { " + PRODUCT + " } } } }", { h: CONFIG.collection })
+        .then(function (d) { return d.collection ? d.collection.products.nodes : []; });
+
+  load.then(render).catch(function () {
+    showState("We'll be right back", "The shop couldn't load just now. Please try again in a minute.");
+  });
+
+  var saved = store();
+  if (saved) {
+    gql("query($id: ID!) { cart(id: $id) { " + CART + " } }", { id: saved })
+      .then(function (d) { setCart(d.cart || null); })
+      .catch(function () { store(null); });
+  }
+})();
+</script>
+</body>
+</html>
