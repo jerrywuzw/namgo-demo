@@ -75,9 +75,9 @@
   .bar { position: fixed; inset: 0 0 auto 0; z-index: 20; height: var(--bar-h); background: rgba(13, 13, 15, .94); border-bottom: 1px solid var(--line); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
   .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 100%; }
   .bar-logo { display: flex; align-items: center; gap: .6rem; text-decoration: none; }
-  .bar-logo .pole { --w: 9px; }
-  .bar-logo b { white-space: nowrap; font: 400 1.75rem/1 var(--f-script); text-shadow: 1px 1px 0 var(--red); }
-  .bar-logo small { font: 600 .62rem var(--f-label); letter-spacing: .2em; color: var(--cream-soft); }
+  .bar-pole { height: 48px; width: 12px; display: block; }
+  .bar-mark { display: block; height: 46px; aspect-ratio: 1400 / 584; background: #f3eee4;
+    -webkit-mask: url(logo-mask.png) center / contain no-repeat; mask: url(logo-mask.png) center / contain no-repeat; }
   .bar-right { display: flex; align-items: center; gap: .5rem; }
   .cart-btn { white-space: nowrap; min-height: 44px; padding: 0 1rem; border: 0; border-radius: 999px; cursor: pointer; background: var(--red); color: var(--cream); font: 700 .78rem var(--f-label); letter-spacing: .14em; text-transform: uppercase; }
   .cart-btn:hover { background: var(--red-press); }
@@ -96,29 +96,37 @@
   .menu a:hover, .menu a:focus-visible { color: var(--red); }
   @media (prefers-reduced-motion: reduce) { .menu, .burger i::before, .burger i::after { transition: none; } }
 
-  /* ---------- opening: the sign, flanked by poles; grows and fades on scroll ---------- */
+  /* ---------- opening: the barber sketch loops and holds still. The logo, between two sketched poles,
+     descends from the top as you scroll and turns gold as the next section arrives; the sketch fades. ---------- */
   main { padding-top: var(--bar-h); }
-  .open { position: relative; height: calc(100svh - var(--bar-h) + 30svh); background: var(--black); }
-  .open-stick { position: sticky; top: var(--bar-h); height: calc(100svh - var(--bar-h)); overflow: hidden; display: grid; place-items: center;
-    background: radial-gradient(ellipse at 50% 45%, #22222a 0%, var(--black) 70%); }
-  .open-stick::before { content: ""; position: absolute; inset: 0; opacity: .5; pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-  .sign { position: relative; display: flex; flex-direction: column; align-items: center; gap: clamp(1rem, 3vh, 1.8rem); padding: 0 1rem; will-change: transform, opacity; }
-  .sign-row { display: flex; align-items: center; gap: clamp(1rem, 5vw, 4rem); }
-  .sign .lockup { font-size: clamp(3.6rem, 13vw, 9.5rem); }
-  .sign .pole { --w: clamp(26px, 4.2vw, 52px); }
-  .sign-rule { display: flex; align-items: center; gap: 1rem; width: min(92vw, 860px); color: var(--cream); }
-  .sign-rule::before, .sign-rule::after { content: ""; flex: 1; height: 1px; background: var(--cream); opacity: .7; }
-  .sign-rule span { font: 600 clamp(.72rem, 1.6vw, 1.05rem) var(--f-label); letter-spacing: .3em; text-transform: uppercase; white-space: nowrap; }
-  .cue { position: absolute; left: 0; right: 0; bottom: 1.2rem; margin: 0; text-align: center; font: 600 .68rem var(--f-label); letter-spacing: .3em; text-transform: uppercase; color: rgba(239, 227, 204, .7); }
-  .js .sign > * { opacity: 0; transform: translateY(14px); animation: rise .9s cubic-bezier(.16, 1, .3, 1) forwards; }
-  .js .sign > :nth-child(2) { animation-delay: .25s; }
-  @keyframes rise { to { opacity: 1; transform: none; } }
-  @media (max-width: 560px) { .sign-row .pole { display: none; } .sign .lockup { font-size: 17vw; } }
+  .open { position: relative; height: calc(100svh - var(--bar-h)); background: #000; }
+  .open-stick { position: relative; height: calc(100svh - var(--bar-h)); overflow: hidden; display: grid; place-items: center; background: #000; }
+  .open-stick > * { grid-area: 1 / 1; }
+  .sketch-wrap { will-change: opacity; }
+  .sketch { display: block; width: min(94vw, calc((100svh - var(--bar-h)) * .8 * 1112 / 834), 1040px); aspect-ratio: 1112 / 834; }
+  .js .sketch { opacity: 0; animation: show 1.2s ease forwards; }
+  @keyframes show { to { opacity: 1; } }
+
+  .mark { align-self: start; position: relative; display: flex; align-items: center; justify-content: center; gap: clamp(.8rem, 3vw, 2.6rem);
+    padding: 1.2rem 1rem; will-change: transform; }
+  /* a dark pool behind the mark keeps it readable as it passes over the sketch */
+  .mark::before { content: ""; position: absolute; inset: -30% -6%; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(0, 0, 0, .9), rgba(0, 0, 0, .65) 55%, transparent 75%); }
+  .logo-art { position: relative; width: min(64vw, 560px, calc((100svh - var(--bar-h)) * .5)); aspect-ratio: 1400 / 584; margin: 0; }
+  .logo-art i { position: absolute; inset: 0; -webkit-mask: url("logo-mask.png") center / contain no-repeat; mask: url("logo-mask.png") center / contain no-repeat; }
+  .logo-art .cream { background: var(--cream); }
+  .logo-art .gold { opacity: 0; will-change: opacity;
+    background: linear-gradient(160deg, #7a5a1e 0%, #c9993a 22%, #f6dc8c 42%, #fff4c8 50%, #e2b553 60%, #a9782a 80%, #6e4f17 100%); }
+
+  /* sketched barber pole: white brush lines on black, stripes climbing, lines roughened like the sketch */
+  .spole { width: clamp(30px, 4.6vw, 58px); height: auto; aspect-ratio: 60 / 240; flex: none; overflow: visible; }
+  .js .mark { opacity: 0; animation: show 1s ease .5s forwards; }
+  .cue { position: absolute; left: 0; right: 0; bottom: 1.2rem; margin: 0; align-self: end; text-align: center; font: 600 .68rem var(--f-label); letter-spacing: .3em; text-transform: uppercase; color: rgba(239, 227, 204, .7); }
+  @media (max-width: 560px) { .spole { width: 24px; } .logo-art { width: 66vw; } .mark { gap: .7rem; } }
   @media (prefers-reduced-motion: reduce) {
     .open { height: auto; }
-    .open-stick { position: relative; top: 0; }
-    .js .sign > * { opacity: 1; transform: none; animation: none; }
+    .open-stick { position: relative; top: 0; min-height: calc(100svh - var(--bar-h)); }
+    .js .sketch, .js .mark { opacity: 1; animation: none; }
   }
 
   /* ---------- split hero ---------- */
@@ -175,6 +183,10 @@
   .pthumb img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform .35s ease; }
   .pthumb .ph { border: 0; }
   .pthumb img.mock { object-fit: cover; }
+  .pthumb img.alt { position: absolute; inset: 0; opacity: 0; transition: opacity .35s ease, transform .35s ease; }
+  .pcard:hover .pthumb img.alt, .pthumb.flip img.alt { opacity: 1; }
+  .pthumb:has(img.alt) { cursor: pointer; }
+  .flip-tag { position: absolute; right: .5rem; bottom: .5rem; padding: .25rem .5rem; border-radius: 2px; background: rgba(0,0,0,.6); color: var(--cream); font: 600 .6rem var(--f-label); letter-spacing: .18em; text-transform: uppercase; pointer-events: none; }
   .hero-media img { width: 100%; height: 100%; min-height: 0; object-fit: cover; display: block; }
   .hero-media img.fit { object-fit: contain; background: #131313; } /* whole pouch, on a matching black */
   .f-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; aspect-ratio: 8 / 5; background: var(--black); border-radius: 4px; overflow: hidden; }
@@ -213,6 +225,23 @@
   .visit dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .7rem 1.4rem; font-size: 1.05rem; }
   .visit dt { font: 600 .74rem/1.9 var(--f-label); letter-spacing: .2em; text-transform: uppercase; color: var(--cream-soft); }
   .visit dd { margin: 0; }
+  .visit dd a { color: var(--cream); text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 4px; }
+  .hours { border-collapse: collapse; }
+  .hours th { padding: 0 1.2rem .2rem 0; text-align: left; font-weight: 600; white-space: nowrap; }
+  .hours td { padding: 0 0 .2rem; white-space: nowrap; }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: .8rem; }
+  .story-copy .btn { margin-top: 1.4rem; }
+  .book-btn { display: inline-flex; align-items: center; min-height: 40px; padding: 0 1rem; border: 1.5px solid var(--cream); border-radius: 999px; color: var(--cream); text-decoration: none; font: 700 .72rem var(--f-label); letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }
+  .book-btn:hover { background: var(--cream); color: var(--black); }
+  @media (max-width: 600px) { .book-btn { display: none; } }
+  .services { padding: clamp(2.5rem, 6vw, 4.5rem) 0; background: var(--coal); border-bottom: 1px solid var(--line); }
+  .svc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+  .svc li { display: grid; gap: .3rem; padding: 1.2rem; border: 1px solid var(--line); border-radius: 4px; background: var(--black); }
+  .svc b { font: 800 1.05rem/1.15 var(--f-display); text-transform: uppercase; letter-spacing: .03em; }
+  .svc span { font: 600 .7rem var(--f-label); letter-spacing: .18em; text-transform: uppercase; color: var(--cream-soft); }
+  .svc em { font: 500 1.3rem var(--f-mono); font-style: normal; color: var(--cream); }
+  .svc-cta { margin-top: 1.6rem; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; }
+  .svc-cta p { margin: 0; color: var(--cream-soft); font-size: .9rem; }
   .visit-sign { display: flex; align-items: center; justify-content: center; gap: clamp(1rem, 3vw, 2rem); }
   .visit-sign .pole { --w: 30px; }
   .visit-sign .lockup { font-size: clamp(2.6rem, 6vw, 4.2rem); }
@@ -293,8 +322,7 @@
     dialog.detail { width: 100vw; height: 100dvh; border-radius: 0; border: 0; }
     .pgrid { grid-template-columns: 1fr 1fr; gap: .8rem; }
     .pname { font-size: 1rem; }
-    .bar-logo small { display: none; }
-    .bar-logo b { font-size: 1.45rem; }
+    .bar-mark { height: 40px; }
     .visit-sign { justify-content: center; }
     .motto { grid-template-columns: 40px 1fr 40px; }
     .motto svg { width: 20px; height: 20px; }
@@ -305,8 +333,9 @@
 <body>
 <header class="bar">
   <div class="wrap">
-    <a class="bar-logo" href="#top" aria-label="The Shave Room Barber Spa, back to top"><span class="pole" aria-hidden="true"><i></i></span><b>The Shave Room</b><small>Barber Spa</small></a>
+    <a class="bar-logo" href="#top" aria-label="The Shave Room Barber Spa, back to top"><svg class="bar-pole" viewBox="0 0 60 240" aria-hidden="true"><use href="#pole-art"/></svg><i class="bar-mark" aria-hidden="true"></i></a>
     <div class="bar-right">
+      <a class="book-btn" href="https://theshaveroom.glossgenius.com/book" target="_blank" rel="noopener">Book a chair</a>
       <button class="cart-btn" id="open-cart" type="button">Cart (<span id="cart-n">0</span>)</button>
       <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i></button>
     </div>
@@ -317,20 +346,41 @@
     <li><a href="#shop">Shop</a></li>
     <li><a href="#story">Our story</a></li>
     <li><a href="#visit">Visit</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="https://theshaveroom.glossgenius.com/book" target="_blank" rel="noopener">Book an appointment &#8599;</a></li>
   </ul>
 </nav>
 
 <main id="top">
   <section class="open" id="opening" aria-label="The Shave Room Barber Spa">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7"/>
+          <feDisplacementMap in="SourceGraphic" scale="3.2"/>
+        </filter>
+        <clipPath id="glass"><rect x="15" y="52" width="30" height="136" rx="2"/></clipPath>
+        <g id="pole-art" filter="url(#rough)" fill="none" stroke="#f3eee4" stroke-linecap="round" stroke-linejoin="round">
+          <g clip-path="url(#glass)"><g stroke="none" fill="#f3eee4"><animateTransform id="pole-spin" attributeName="transform" type="translate" from="0 0" to="0 -40" dur="1.4s" repeatCount="indefinite"/>
+            <path d="M15 60 L45 40 L45 52 L15 72Z M15 100 L45 80 L45 92 L15 112Z M15 140 L45 120 L45 132 L15 152Z M15 180 L45 160 L45 172 L15 192Z M15 220 L45 200 L45 212 L15 232Z M15 260 L45 240 L45 252 L15 272Z"/>
+          </g></g>
+          <path d="M30 6 c-5 0 -7 4 -7 8" stroke-width="3"/><path d="M30 6 c5 0 7 4 7 8" stroke-width="3"/>
+          <path d="M18 18 h24 M14 28 h32 M12 40 h36 M14 50 h32" stroke-width="3.6"/>
+          <path d="M14 40 v10 M46 40 v10 M18 18 v10 M42 18 v10" stroke-width="2.6"/>
+          <path d="M15 52 v136 M45 52 v136" stroke-width="3.4"/>
+          <path d="M20 58 v124" stroke-width="1.4" opacity=".55"/>
+          <path d="M14 190 h32 M12 200 h36 M14 212 h32 M18 222 h24" stroke-width="3.6"/>
+          <path d="M14 190 v10 M46 190 v10 M18 212 v10 M42 212 v10" stroke-width="2.6"/>
+          <path d="M23 226 c0 4 3 8 7 8 c4 0 7 -4 7 -8" stroke-width="3"/>
+        </g>
+      </defs>
+    </svg>
     <div class="open-stick" id="open-stick">
-      <div class="sign" id="sign">
-        <div class="sign-row">
-          <span class="pole" aria-hidden="true"><i></i></span>
-          <h1 class="lockup" aria-label="The Shave Room Barber Spa"><span class="the" aria-hidden="true">The</span><span class="script" aria-hidden="true">Shave Room</span><span class="spa" aria-hidden="true">Barber Spa</span></h1>
-          <span class="pole" aria-hidden="true"><i></i></span>
-        </div>
-        <p class="sign-rule"><span>Groom &bull; Relax &bull; Look sharp</span></p>
+      <div class="sketch-wrap" id="sketch-wrap"><video class="sketch" id="sketch" muted loop playsinline autoplay preload="auto" poster="sketch.jpg" aria-hidden="true"></video></div>
+      <div class="mark" id="mark">
+        <svg class="spole" viewBox="0 0 60 240" aria-hidden="true"><use href="#pole-art"/></svg>
+        <h1 class="logo-art" role="img" aria-label="The Shave Room Barber Spa"><i class="cream"></i><i class="gold" id="gold"></i></h1>
+        <svg class="spole" viewBox="0 0 60 240" aria-hidden="true"><use href="#pole-art"/></svg>
       </div>
       <p class="cue" id="cue" aria-hidden="true">Scroll</p>
     </div>
@@ -344,7 +394,7 @@
         <h2 class="disp">Look sharp <em>off the chair.</em></h2>
         <p>Embroidered pieces from The Shave Room Barber Spa, sold and shipped by NAMGO. Free shipping in the US.</p>
       </div>
-      <div><a class="btn solid" href="#shop">Shop now</a></div>
+      <div class="hero-btns"><a class="btn solid" href="#shop">Shop now</a><a class="btn" href="https://theshaveroom.glossgenius.com/book" target="_blank" rel="noopener">Book a chair</a></div>
     </div>
     <div class="hero-media">
       <img src="p/snapback.jpg" width="1400" height="1048" alt="Cream and navy snapback cap with The Shave Room Barber Spa logo embroidered in cream, red and navy">
@@ -394,23 +444,38 @@
     <div class="wrap">
       <div class="story-copy">
         <h2>Our story</h2>
-        <p><span class="todo">Story goes here: when the shop opened, who's behind the chair, and what a visit feels like. Three or four sentences from the owner.</span></p>
+        <p>The Shave Room is a barber spa in Pleasanton, California, built to celebrate men as their real, most authentic selves, ready to step into the look they love.</p>
+        <p>Every visit is meant to be unforgettable: hot-towel shaves, sharp cuts and beard work, done with no compromise on quality. The merch is a way to take a little of the chair home with you.</p>
         <p class="story-motto label">Groom &bull; Relax &bull; Look sharp</p>
+        <a class="btn" href="https://theshaveroom.glossgenius.com/book" target="_blank" rel="noopener">Book an appointment</a>
       </div>
       <div class="story-media"><div class="ph"><span class="pole" aria-hidden="true"><i></i></span>Photo coming<br>the barbers at work</div></div>
     </div>
   </section>
 
+  <section class="services" id="services" aria-label="In the chair">
+    <div class="wrap">
+      <div class="sec-head"><h2>In the chair</h2><span class="label">Barber spa services</span></div>
+      <ul class="svc">
+        <li><b>Royal Shave</b><span>45 min</span><em>$72</em></li>
+        <li><b>Premium Haircut</b><span>80 min</span><em>$84</em></li>
+        <li><b>Beard Sculpting with Shave</b><span>45 min</span><em>$66</em></li>
+        <li><b>Premium Shave Spa Package</b><span>125 min</span><em>$147</em></li>
+      </ul>
+      <div class="svc-cta"><a class="btn solid" href="https://theshaveroom.glossgenius.com/book" target="_blank" rel="noopener">See all services &amp; book</a><p>Booking is handled by The Shave Room. Current prices are on their booking page.</p></div>
+    </div>
+  </section>
+
   <section class="visit" id="visit" aria-label="Visit">
     <div class="wrap">
-      <div class="sec-head"><h2>Visit</h2><span class="label"><span class="todo">City, State</span></span></div>
+      <div class="sec-head"><h2>Visit</h2><span class="label">Pleasanton, CA</span></div>
       <div class="grid">
         <dl>
-          <dt>Address</dt><dd><span class="todo">Street address</span></dd>
-          <dt>Hours</dt><dd><span class="todo">Opening hours</span></dd>
-          <dt>Phone</dt><dd><span class="todo">Phone number</span></dd>
-          <dt>Book</dt><dd><span class="todo">Booking link</span></dd>
-          <dt>Instagram</dt><dd><span class="todo">@handle</span></dd>
+          <dt>Address</dt><dd><a href="https://maps.google.com/?q=6010+Johnson+Dr+Suite+D+Pleasanton+CA+94588" target="_blank" rel="noopener">6010 Johnson Dr., Suite D<br>Pleasanton, CA 94588</a></dd>
+          <dt>Hours</dt><dd><table class="hours"><tr><th>Mon&ndash;Tue</th><td>9 AM &ndash; 2 PM</td></tr><tr><th>Wed</th><td>10 AM &ndash; 7 PM</td></tr><tr><th>Thu&ndash;Sat</th><td>9 AM &ndash; 7 PM</td></tr><tr><th>Sun</th><td>Closed</td></tr></table></dd>
+          <dt>Book</dt><dd><a href="https://theshaveroom.glossgenius.com/book" target="_blank" rel="noopener">Book online</a></dd>
+          <dt>Ask</dt><dd><a href="https://theshaveroom.glossgenius.com/contact" target="_blank" rel="noopener">Message Barber Sam</a></dd>
+          <dt>Instagram</dt><dd><a href="https://www.instagram.com/theshaveroombarberspa" target="_blank" rel="noopener">@theshaveroombarberspa</a></dd>
         </dl>
         <div class="visit-sign" aria-hidden="true">
           <span class="pole"><i></i></span>
@@ -430,7 +495,7 @@
       <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.2 16 19 3M15.8 16 5 3"/></svg></span>
     </div>
     <div class="cols">
-      <nav aria-label="Footer"><a href="#shop">Shop</a><a href="#story">Our story</a><a href="#visit">Visit</a><a href="../">NAMGO</a></nav>
+      <nav aria-label="Footer"><a href="#shop">Shop</a><a href="#story">Our story</a><a href="#visit">Visit</a><a href="https://theshaveroom.glossgenius.com/book" target="_blank" rel="noopener">Book</a><a href="https://www.instagram.com/theshaveroombarberspa" target="_blank" rel="noopener">Instagram</a><a href="../">NAMGO</a></nav>
     </div>
     <p class="foot-note">Merch is sold and shipped by NAMGO. Questions about an order go to NAMGO, not the barbershop.</p>
   </div>
@@ -566,6 +631,8 @@
      NAMGO's proposal (2026-12-07); once the products are in Shopify, its prices win. */
   var PLACEHOLDERS = [
     { name: "Chore Jacket", price: 88, img: "chore-front", alt: "Olive chore jacket with a barber pole embroidered on the chest" },
+    { name: "Camp-Collar Shirt \u2014 Black", price: 42, img: "camp-black-back", alt: "Back of the black camp-collar shirt, printed with the barber sketch", img2: "camp-black-front", alt2: "Front of the black camp-collar shirt, chest logo and pocket" },
+    { name: "Camp-Collar Shirt \u2014 Beige", price: 42, img: "camp-beige-back", alt: "Back of the beige camp-collar shirt, printed with the barber sketch in orange", img2: "camp-beige-front", alt2: "Front of the beige camp-collar shirt, orange chest logo" },
     { name: "Premium T-Shirt", price: 34, img: "premium-tee", alt: "Navy T-shirt with The Shave Room Barber Spa logo across the chest" },
     { name: "Classic T-Shirt", price: 28, img: "classic-tee", alt: "Cream T-shirt with The Shave Room Barber Spa logo on the chest" },
     { name: "Hoodie", price: 58, img: "hoodie", alt: "Navy hoodie with The Shave Room Barber Spa logo across the chest" },
@@ -578,7 +645,8 @@
   function renderPlaceholders() {
     $("pgrid").innerHTML = PLACEHOLDERS.map(function (it) {
       var thumb = it.img
-        ? '<img class="mock" src="p/' + esc(it.img) + '.jpg" alt="' + esc(it.alt) + '" loading="lazy">'
+        ? '<img class="mock" src="p/' + esc(it.img) + '.jpg" alt="' + esc(it.alt) + '" loading="lazy">' +
+          (it.img2 ? '<img class="mock alt" src="p/' + esc(it.img2) + '.jpg" alt="' + esc(it.alt2) + '" loading="lazy"><span class="flip-tag">Front / Back</span>' : '')
         : '<div class="ph"><span class="pole"><i></i></span>Photo coming</div>';
       return '<article class="pcard"><div class="pthumb">' + thumb + '</div>' +
         '<div class="pbody"><h2 class="pname">' + esc(it.name) + '</h2>' +
@@ -826,23 +894,48 @@
   watch(document.querySelectorAll(".hero-copy > div, .statement .wrap > *, .sec-head, .story-copy > *, .story-media, .visit dl, .visit-sign, .motto"));
   watch(document.querySelectorAll(".feature .wrap > *"), true);
 
-  /* ---------------- opening: the sign grows and fades as you scroll ---------------- */
+  /* ---------------- opening: logo descends and turns gold; the sketch holds, then fades ---------------- */
   (function () {
-    var box = $("opening"), stick = $("open-stick"), sign = $("sign"), cue = $("cue");
-    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = $("opening"), stick = $("open-stick"), mark = $("mark"), gold = $("gold"), wrap = $("sketch-wrap"), cue = $("cue");
+    var v = $("sketch");
+    v.muted = true;
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      v.removeAttribute("autoplay"); v.preload = "none";
+      var spin = $("pole-spin"); if (spin) spin.remove();   // poles hold still too
+      return;
+    }
+    v.src = "sketch.mp4";
+    function play() { var r = v.play(); if (r && r.catch) r.catch(function () { /* low-power mode: poster stays */ }); }
+    play();
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { if (es[0].isIntersecting) play(); else v.pause(); }).observe(box);
+    }
+    function clamp(x) { return Math.min(1, Math.max(0, x)); }
+    function ease(x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
     var queued = false;
     function tick() {
       queued = false;
-      var span = box.offsetHeight - stick.offsetHeight + stick.offsetHeight * 0.6;
-      var p = Math.min(1, Math.max(0, scrollY / span));
-      sign.style.transform = "scale(" + (1 + 1.2 * p) + ")";
-      sign.style.opacity = Math.max(0, 1 - 1.3 * p);
-      cue.style.opacity = Math.max(0, 1 - 4 * p);
+      // Nothing is pinned: the video scrolls up with the page, so "Look sharp" arrives right away.
+      // The logo moves down the section faster than the page scrolls, so on screen it drifts down
+      // while everything else rises, then docks at the section's bottom edge and leaves with it.
+      var H = stick.offsetHeight, s = Math.max(0, scrollY);
+      var dock = H - mark.offsetHeight - 14;
+      var y = Math.min(s * 1.7, dock);
+      mark.style.transform = "translateY(" + y.toFixed(1) + "px)";
+      gold.style.opacity = ease(1 - clamp((dock - y) / (0.45 * dock)));   // gold as it meets "Look sharp"
+      wrap.style.opacity = 1 - 0.7 * clamp(s / H);
+      cue.style.opacity = 1 - clamp(s / 60);
     }
     addEventListener("scroll", function () { if (!queued) { queued = true; requestAnimationFrame(tick); } }, { passive: true });
     addEventListener("resize", tick);
     tick();
   })();
+
+  /* tap a two-photo card to see the other side (hover does it on desktop) */
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest(".pthumb");
+    if (t && t.querySelector("img.alt")) t.classList.toggle("flip");
+  });
 
   /* ---------------- drop-down menu ---------------- */
   var burger = $("burger"), menu = $("menu");
