@@ -148,7 +148,7 @@
 
   /* ---------- feature band ---------- */
   .feature { padding: clamp(2.5rem, 6vw, 4.5rem) 0; background: var(--coal); border-block: 1px solid var(--line); }
-  .feature .wrap { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; }
+  .feature .wrap { display: grid; grid-template-columns: minmax(0, 620px) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; }
   .feature-img { width: 100%; aspect-ratio: 1; object-fit: contain; display: block; background: #fff; border-radius: 4px; }
   .feature .ph { aspect-ratio: 1; height: auto; }
   .kicker { margin: 0 0 .8rem; color: var(--red); }
@@ -174,6 +174,11 @@
   .pcard.has-img .pthumb { background: #fff; }
   .pthumb img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform .35s ease; }
   .pthumb .ph { border: 0; }
+  .pthumb img.mock { object-fit: cover; }
+  .hero-media img { width: 100%; height: 100%; min-height: 0; object-fit: cover; display: block; }
+  .hero-media img.fit { object-fit: contain; background: #131313; } /* whole pouch, on a matching black */
+  .f-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; aspect-ratio: 8 / 5; background: var(--black); border-radius: 4px; overflow: hidden; }
+  .f-pair img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .popen:hover .pthumb img { transform: scale(1.04); }
   @media (prefers-reduced-motion: reduce) { .pthumb img { transition: none; } .popen:hover .pthumb img { transform: none; } }
   .pbody { display: flex; flex-direction: column; gap: .3rem; flex: 1; padding: .9rem .1rem 0; }
@@ -279,7 +284,7 @@
   /* ---------- small screens ---------- */
   @media (max-width: 900px) {
     .hero, .feature .wrap, .story .wrap, .visit .grid { grid-template-columns: 1fr; }
-    .hero-media { min-height: 0; aspect-ratio: 4 / 3; }
+    .hero-media { min-height: 0; aspect-ratio: 8 / 5; }
     .story-media { min-height: 0; aspect-ratio: 16 / 9; }
     .visit-sign { justify-content: flex-start; }
   }
@@ -342,8 +347,8 @@
       <div><a class="btn solid" href="#shop">Shop now</a></div>
     </div>
     <div class="hero-media">
-      <div class="ph"><span class="pole" aria-hidden="true"><i></i></span>Photo coming<br>close-up of the embroidery</div>
-      <div class="ph"><span class="pole" aria-hidden="true"><i></i></span>Photo coming<br>inside the shop</div>
+      <img src="p/snapback.jpg" width="1400" height="1048" alt="Cream and navy snapback cap with The Shave Room Barber Spa logo embroidered in cream, red and navy">
+      <img class="fit" src="p/pouch.jpg" width="1400" height="1048" alt="Navy grooming pouch with an embroidered red, white and blue barber pole">
     </div>
   </section>
 
@@ -357,17 +362,19 @@
 
   <section class="feature" id="feature" aria-label="Featured product">
     <div class="wrap">
-      <div id="f-media"><div class="ph"><span class="pole" aria-hidden="true"><i></i></span>Photo coming<br>quarter zip, front and back</div></div>
+      <div id="f-media" class="f-pair">
+        <img src="p/chore-front.jpg" width="1400" height="1048" alt="Olive chore jacket from the front, with a small barber pole embroidered on the chest">
+        <img src="p/chore-back.jpg" width="1400" height="1048" alt="Olive chore jacket from the back, with The Shave Room Barber Spa logo across the shoulders">
+      </div>
       <div>
         <p class="kicker label">The first drop</p>
-        <h2 class="disp" id="f-title">The Quarter Zip</h2>
-        <p class="f-price" id="f-price" hidden></p>
+        <h2 class="disp" id="f-title">The Chore Jacket</h2>
+        <p class="f-price" id="f-price">$88</p>
         <p class="f-notes" id="f-notes">Coming soon &middot; Free US shipping</p>
         <ul class="f-spec" id="f-spec">
-          <li><b>Left chest</b><span>Barber pole, embroidered</span></li>
-          <li><b>Right chest</b><span>The Shave Room script logo</span></li>
-          <li><b>Back</b><span>Full logo, about 10&Prime; wide</span></li>
-          <li><b>Thread</b><span class="swatches"><i style="background:#efe3cc" title="Cream"></i><i style="background:#c8312e" title="Red"></i><i style="background:#1b2846" title="Navy"></i><i style="background:#2f5aa8" title="Royal blue"></i></span></li>
+          <li><b>Chest</b><span>Barber pole, embroidered</span></li>
+          <li><b>Back</b><span>The Shave Room Barber Spa logo</span></li>
+          <li><b>Color</b><span class="swatches"><i style="background:#4a4a36" title="Olive"></i> Olive</span></li>
         </ul>
         <button class="btn" id="f-open" type="button" disabled>Coming soon</button>
       </div>
@@ -555,14 +562,27 @@
     return "";
   }
 
-  /* names from The Shave Room's own merch sheet; no prices until they're set in Shopify */
-  var PLACEHOLDERS = ["Quarter Zip", "Premium T-Shirt", "Classic T-Shirt", "Hoodie", "Snapback Cap", "Beanie"];
+  /* The Shave Room's mockups, shown until the products exist in Shopify. Prices are
+     NAMGO's proposal (2026-12-07); once the products are in Shopify, its prices win. */
+  var PLACEHOLDERS = [
+    { name: "Chore Jacket", price: 88, img: "chore-front", alt: "Olive chore jacket with a barber pole embroidered on the chest" },
+    { name: "Premium T-Shirt", price: 34, img: "premium-tee", alt: "Navy T-shirt with The Shave Room Barber Spa logo across the chest" },
+    { name: "Classic T-Shirt", price: 28, img: "classic-tee", alt: "Cream T-shirt with The Shave Room Barber Spa logo on the chest" },
+    { name: "Hoodie", price: 58, img: "hoodie", alt: "Navy hoodie with The Shave Room Barber Spa logo across the chest" },
+    { name: "Snapback Cap", price: 30, img: "snapback", alt: "Cream and navy snapback cap with The Shave Room Barber Spa logo" },
+    { name: "Grooming Pouch", price: 26, img: "pouch", alt: "Navy grooming pouch with an embroidered barber pole" },
+    { name: "Towel", price: 20, img: "towel", alt: "White towel with The Shave Room Barber Spa logo embroidered on the band" },
+    { name: "Quarter Zip", price: 58 }
+  ];
 
   function renderPlaceholders() {
-    $("pgrid").innerHTML = PLACEHOLDERS.map(function (name) {
-      return '<article class="pcard"><button class="popen" type="button" disabled tabindex="-1" aria-hidden="true">' +
-        '<div class="pthumb"><div class="ph"><span class="pole"><i></i></span>Photo coming</div></div></button>' +
-        '<div class="pbody"><h2 class="pname">' + esc(name) + '</h2><div class="pdate">Coming soon</div>' +
+    $("pgrid").innerHTML = PLACEHOLDERS.map(function (it) {
+      var thumb = it.img
+        ? '<img class="mock" src="p/' + esc(it.img) + '.jpg" alt="' + esc(it.alt) + '" loading="lazy">'
+        : '<div class="ph"><span class="pole"><i></i></span>Photo coming</div>';
+      return '<article class="pcard"><div class="pthumb">' + thumb + '</div>' +
+        '<div class="pbody"><h2 class="pname">' + esc(it.name) + '</h2>' +
+        (it.price ? '<div class="pprice">$' + it.price + '</div>' : '') + '<div class="pdate">Coming soon</div>' +
         '<button class="padd" type="button" disabled>Coming soon</button></div></article>';
     }).join("");
     watch(document.querySelectorAll(".pcard"), true);
@@ -604,10 +624,11 @@
   function renderFeature(p) {
     if (!p) return;
     var img = p.images.nodes[0] || p.featuredImage;
+    if (img) $("f-media").className = "";
     if (img) $("f-media").innerHTML = '<img class="feature-img" src="' + esc(sized(img.url, 1200)) + '" alt="' + esc(img.altText || p.title) + '">';
     $("f-title").textContent = p.title;
-    // the embroidery spec is the quarter zip's; hide it for anything else
-    $("f-spec").hidden = !/quarter zip/i.test(p.title);
+    // the spec list describes the chore jacket; hide it for anything else
+    $("f-spec").hidden = !/chore jacket/i.test(p.title);
     $("f-price").hidden = false;
     var vs = p.variants.nodes;
     var first = vs.filter(function (v) { return v.availableForSale; })[0] || vs[0];
